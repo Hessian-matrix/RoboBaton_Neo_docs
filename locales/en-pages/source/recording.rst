@@ -30,3 +30,13 @@ ZIP volumes roll over at approximately 256 MiB or 10 minutes; video grace limits
 264 MiB or 10 minutes 2 seconds. Each volume has a separate recording ID and shares its session_id.
 end_reason is volume_rollover or user_stop and is separate from completeness.
 source_complete=null means unknown. See :doc:`recording-tools` for parsing, CSV and video exports.
+
+
+Recording and session downloads
+----------------------------------------
+
+Grayscale MJPEG streaming and recording now support 60 fps. Streaming, browser recording and TF card recording offer 30 or 60 fps, with 30 fps as the default. If VIO has already started at 30 Hz, grayscale streams started afterwards are limited to 30 fps.
+
+Browser recordings can be downloaded as a single ZIP for the entire session or as individual volumes. Available data can still be exported when volumes are missing; the export is marked incomplete.
+
+Fixed an intermittent failure to download an entire recording containing grayscale images and IMU data.

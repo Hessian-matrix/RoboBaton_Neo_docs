@@ -40,3 +40,9 @@ alone and failed stream opens do not close preview. Color at 5 fps or below can 
 preview. Raw grayscale at 30 fps always excludes full-resolution color, and TF color recording
 locks the complete encoder configuration. Preview starts when the page opens independently
 of VIO. A manual stop survives tab changes; reloading the page starts preview again.
+
+
+Grayscale MJPEG frame rate
+----------------------------------------
+
+Grayscale MJPEG streaming and recording now support 60 fps. Streaming, browser recording and TF card recording offer 30 or 60 fps, with 30 fps as the default. If VIO has already started at 30 Hz, grayscale streams started afterwards are limited to 30 fps.

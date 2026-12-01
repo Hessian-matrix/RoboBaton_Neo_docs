@@ -20,5 +20,14 @@
   "VIO 开启时，图像输出最高可达 30 fps。未压缩原始灰度新增 30 fps 档位，保留原有 5 fps；全分辨率彩色单独输出时，上限从 5 fps 提高到 30 fps。": "With VIO on, image output supports up to 30 fps. Raw grayscale adds a 30 fps setting alongside 5 fps; full-resolution color alone increases from 5 fps to 30 fps.",
   "统一 SDK 接入": "Unified SDK integration",
   "接口契约与完整索引": "API contract and endpoint index",
-  "数据录制与管理": "Data recording and management"
+  "数据录制与管理": "Data recording and management",
+  "灰度 MJPEG 推流和录制新增 60 fps 档位。推流、网页录制和 TF 卡录制均可选择 30 或 60 fps，默认 30 fps。若 VIO 已按 30 Hz 启动，随后开启的灰度流最高为 30 fps。": "Grayscale MJPEG streaming and recording now support 60 fps. Streaming, browser recording and TF card recording offer 30 or 60 fps, with 30 fps as the default. If VIO has already started at 30 Hz, grayscale streams started afterwards are limited to 30 fps.",
+  "网页录制支持整次打包下载。每次录制可下载为一个 ZIP 包，也可按卷下载。缺卷时仍可导出已有数据，导出结果会标记为不完整。": "Browser recordings can be downloaded as a single ZIP for the entire session or as individual volumes. Available data can still be exported when volumes are missing; the export is marked incomplete.",
+  "修复灰度图像与 IMU 同时录制时，偶尔无法整次下载的问题。": "Fixed an intermittent failure to download an entire recording containing grayscale images and IMU data.",
+  "设备监控 API 新增芯片温度查询，网页同步显示温度。网页还会显示浏览器实际收到的有效位姿帧率，收起位姿浮窗后仍可查看帧率。": "The device monitoring API now provides chip temperature, also displayed in the web interface. The page shows the rate of valid pose frames actually received by the browser, including when the pose window is collapsed.",
+  "优化 VIO 算法，提升设备旋转时的定位鲁棒性和精度。": "Improved the VIO algorithm for greater positioning robustness and accuracy during device rotation.",
+  "灰度 MJPEG 帧率": "Grayscale MJPEG frame rate",
+  "录制与整次下载": "Recording and session downloads",
+  "监控与定位": "Monitoring and positioning",
+  "V2.1.0 功能说明依据本次固件发布说明；下列接口契约与 SDK 快照尚未按新版本重新核验。": "V2.1.0 feature descriptions follow the supplied release notes. The API contract and SDK snapshots below have not yet been revalidated against this release."
 }
