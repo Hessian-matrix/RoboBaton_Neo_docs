@@ -26,4 +26,4 @@ Monitoring and positioning
 
 The device monitoring API now provides chip temperature, also displayed in the web interface. The page shows the rate of valid pose frames actually received by the browser, including when the pose window is collapsed.
 
-Improved the VIO algorithm for greater positioning robustness and accuracy during device rotation.
+Improved the VIO algorithm for greater positioning robustness and accuracy during device rotation. Improved VIO performance during near-constant-velocity motion.

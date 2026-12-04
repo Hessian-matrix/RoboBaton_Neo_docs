@@ -4,26 +4,22 @@
 固件下载
 --------
 
-当前最新版本为 V2.1.0（2026-12-01）。
+当前最新版本为 V2.2.0（2026-12-04）。
 
 * `下载最新固件 <https://hessian-matrix.github.io/RoboBaton_Neo_docs/firmware/latest/RoboBaton-Neo.viofw>`_
 * `下载 SHA256 校验文件 <https://hessian-matrix.github.io/RoboBaton_Neo_docs/firmware/latest/RoboBaton-Neo.viofw.sha256>`_
-* `V2.1.0 版本详情 <https://github.com/Hessian-matrix/RoboBaton_Neo_docs/releases/tag/v2.1.0>`_ · `全部历史版本 <https://github.com/Hessian-matrix/RoboBaton_Neo_docs/releases>`_
+* `V2.2.0 版本详情 <https://github.com/Hessian-matrix/RoboBaton_Neo_docs/releases/tag/v2.2.0>`_ · `全部历史版本 <https://github.com/Hessian-matrix/RoboBaton_Neo_docs/releases>`_
 
 最新固件及校验文件使用固定链接，后续版本发布后无需更换网址。需要指定版本时，从历史版本页面下载。
 
-V2.1.0
+V2.2.0
 --------
 
-* 灰度 MJPEG 推流和录制新增 60 fps 档位。推流、网页录制和 TF 卡录制均可选择 30 或 60 fps，默认 30 fps。若 VIO 已按 30 Hz 启动，随后开启的灰度流最高为 30 fps。
+* 实体按键 SW2 支持自定义彩色录制。 可沿用当前彩色输出，也可单独设置 MJPEG、H.264 或 H.265；保存按键预设不会改变当前推流。
 
-* 网页录制支持整次打包下载。每次录制可下载为一个 ZIP 包，也可按卷下载。缺卷时仍可导出已有数据，导出结果会标记为不完整。
+* 优化网页端界面在小屏上面的显示效果。
 
-* 修复灰度图像与 IMU 同时录制时，偶尔无法整次下载的问题。
-
-* 设备监控 API 新增芯片温度查询，网页同步显示温度。网页还会显示浏览器实际收到的有效位姿帧率，收起位姿浮窗后仍可查看帧率。
-
-* 优化 VIO 算法，提升设备旋转时的定位鲁棒性和精度。
+* 优化VIO性能，在几乎匀速运动时效果更优。
 
 旧版网页若没有检查新版本的入口，请手动下载并上传更新包。下方截图和视频为较早版本演示，按钮名称与布局以当前设备为准。
 

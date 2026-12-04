@@ -4,8 +4,8 @@ Scope and version notes
 Document Based
 ----------------
 
-See :doc:`maintenance` for the latest firmware and previous releases. Current firmware: V2.1.0 (2026-12-01).
-V2.1.0 feature descriptions follow the supplied release notes. The API contract and SDK snapshots below have not yet been revalidated against this release.
+See :doc:`maintenance` for the latest firmware and previous releases. Current firmware: V2.2.0 (2026-12-04).
+V2.2.0 feature descriptions follow the supplied release notes. The API contract and SDK snapshots below have not yet been revalidated against this release.
 This interface documentation targets the formal v2.0.0 tag, application commit
 ``79881b5992f8378ea3eb9d5e9578dc8baf733e6f`` （2026-11-26）。
 The SDK is a separate host source snapshot dated 2026-11-27, including the new recording parser; it is not presented as source from the firmware tag.

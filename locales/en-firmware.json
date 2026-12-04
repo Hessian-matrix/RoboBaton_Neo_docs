@@ -29,5 +29,11 @@
   "灰度 MJPEG 帧率": "Grayscale MJPEG frame rate",
   "录制与整次下载": "Recording and session downloads",
   "监控与定位": "Monitoring and positioning",
-  "V2.1.0 功能说明依据本次固件发布说明；下列接口契约与 SDK 快照尚未按新版本重新核验。": "V2.1.0 feature descriptions follow the supplied release notes. The API contract and SDK snapshots below have not yet been revalidated against this release."
+  "V2.1.0 功能说明依据本次固件发布说明；下列接口契约与 SDK 快照尚未按新版本重新核验。": "V2.1.0 feature descriptions follow the supplied release notes. The API contract and SDK snapshots below have not yet been revalidated against this release.",
+  "实体按键 SW2 支持自定义彩色录制。 可沿用当前彩色输出，也可单独设置 MJPEG、H.264 或 H.265；保存按键预设不会改变当前推流。": "The SW2 physical button now supports custom color recording. Use the current color output settings or configure MJPEG, H.264 or H.265 separately. Saving a button preset does not change the current stream.",
+  "优化网页端界面在小屏上面的显示效果。": "Improved the web interface layout on small screens.",
+  "优化VIO性能，在几乎匀速运动时效果更优。": "Improved VIO performance during near-constant-velocity motion.",
+  "SW2 彩色录制预设": "SW2 color recording preset",
+  "实体按键彩色录制": "Color recording with the physical button",
+  "V2.2.0 功能说明依据本次固件发布说明；下列接口契约与 SDK 快照尚未按新版本重新核验。": "V2.2.0 feature descriptions follow the supplied release notes. The API contract and SDK snapshots below have not yet been revalidated against this release."
 }

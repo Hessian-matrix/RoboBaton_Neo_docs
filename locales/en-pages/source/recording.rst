@@ -40,3 +40,9 @@ Grayscale MJPEG streaming and recording now support 60 fps. Streaming, browser r
 Browser recordings can be downloaded as a single ZIP for the entire session or as individual volumes. Available data can still be exported when volumes are missing; the export is marked incomplete.
 
 Fixed an intermittent failure to download an entire recording containing grayscale images and IMU data.
+
+
+Color recording with the physical button
+------------------------------------------
+
+The SW2 physical button now supports custom color recording. Use the current color output settings or configure MJPEG, H.264 or H.265 separately. Saving a button preset does not change the current stream.
