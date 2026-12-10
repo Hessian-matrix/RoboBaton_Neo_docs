@@ -51,6 +51,8 @@ jobs:
           python tools/check_site_security.py tmp/site
           python tools/check_public_information.py tmp/site
       - name: Mirror verified firmware to Pages
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           python -m unittest discover -s tools -p test_publish_firmware.py
           python tools/publish_firmware.py
