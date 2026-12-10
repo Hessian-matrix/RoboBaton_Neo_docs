@@ -28,10 +28,10 @@
    先体验可使用 :doc:`api-examples`，无需安装 SDK。
 
 :doc:`ros` · ROS 1
-   独立 catkin 示例包，发布里程计、压缩图像与原始源时间。
+   独立 catkin 示例包，发布里程计、压缩图像、IMU、CameraInfo、标定参数与原始源时间。
 
 :doc:`ros2` · ROS 2
-   独立 ament_python 示例包，发布里程计、压缩图像与原始源时间。
+   独立 ament_python 示例包，发布里程计、压缩图像、IMU、CameraInfo、标定参数与原始源时间。
 
 :doc:`sdk-stm32` · STM32
    C99 MAVLink 2 解码器与 Cube HAL 接收适配。
@@ -56,7 +56,7 @@ UART 数据已经过安装补偿和原点/航向对齐，四元数为 w/x/y/z，
 
 HTTP 时间来自设备 CLOCK_MONOTONIC_RAW，不是 UTC。序号保留 uint64 十进制字符串，
 不得经浮点数转换。null 位姿、速度或时间表示不可用，不能补成零。
-ROS 示例使用主机发布时刻，另发原始设备 header；需要精确融合时先完成时钟同步。
+ROS 时间戳 = 节点启动时固定记录的主机 ROS 时间 + 设备内部相对时间。所有传感器共用同一基准，不扣除首帧设备时间；原始设备 header 另发。这不是 UTC 同步。
 
 目录与验证边界
 --------------

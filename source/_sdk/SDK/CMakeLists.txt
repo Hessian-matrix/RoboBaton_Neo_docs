@@ -19,6 +19,8 @@ if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/../VIO-Neo/src/io/mavlink_codec.c")
   set_tests_properties(sdk_uart_producer PROPERTIES TIMEOUT 15)
 endif()
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
+add_test(NAME sdk_ros_sensors COMMAND ${Python3_EXECUTABLE} -B ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_ros_sensors.py)
+set_tests_properties(sdk_ros_sensors PROPERTIES TIMEOUT 30)
 add_test(NAME sdk_python_http_ros
   COMMAND ${CMAKE_COMMAND} -E env SDK_CPP_EXAMPLE=$<TARGET_FILE:neo_odometry> SDK_CPP_IMAGE=$<TARGET_FILE:neo_image>
           ${Python3_EXECUTABLE} -B ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_sdk.py)

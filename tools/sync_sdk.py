@@ -17,7 +17,7 @@ SDK_FILES = (
     'python/README.md', 'python/pyproject.toml', 'python/examples/odometry.py', 'python/examples/image.py',
     'python/robobaton_sdk/__init__.py', 'python/robobaton_sdk/client.py',
     'python/robobaton_sdk/transport.py', 'python/robobaton_sdk/camera_model.py',
-    'python/robobaton_sdk/ros_adapter.py', 'ros/README.md',
+    'python/robobaton_sdk/ros_adapter.py', 'python/robobaton_sdk/calibration.py', 'ros/README.md',
     'ros/ros1/robobaton_neo/CMakeLists.txt', 'ros/ros1/robobaton_neo/package.xml',
     'ros/ros1/robobaton_neo/scripts/neo_odometry.py',
     'ros/ros2/robobaton_neo/package.xml', 'ros/ros2/robobaton_neo/setup.cfg',
@@ -26,7 +26,7 @@ SDK_FILES = (
     'ros/ros2/robobaton_neo/robobaton_neo/node.py',
     'stm32/README.md', 'stm32/neo_mavlink.c', 'stm32/neo_mavlink.h',
     'stm32/examples/neo_uart.c', 'stm32/examples/neo_uart.h',
-    'tests/hal_stub/main.h', 'tests/test_rbh1.cpp', 'tests/test_sdk.py',
+    'tests/hal_stub/main.h', 'tests/test_rbh1.cpp', 'tests/test_sdk.py', 'tests/test_ros_sensors.py',
     'tests/test_serial.c', 'tests/test_uart.c',
     'recording/README.md', 'recording/neo_recording/__init__.py',
     'recording/neo_recording/__main__.py', 'recording/neo_recording/reader.py',
@@ -85,7 +85,7 @@ def main():
     archive = downloads / 'robobaton-neo-sdk.zip'
     with zipfile.ZipFile(archive, 'w', compression=zipfile.ZIP_DEFLATED) as output:
         for name, data in sorted(selected.items()):
-            info = zipfile.ZipInfo(name, date_time=(2026, 11, 27, 0, 0, 0))
+            info = zipfile.ZipInfo(name, date_time=(2026, 12, 10, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
             mode = 0o755 if name.endswith('/scripts/neo_odometry.py') else 0o644
             info.external_attr = (0o100000 | mode) << 16
@@ -95,7 +95,7 @@ def main():
     head = subprocess.check_output(['git', '-C', str(application), 'rev-parse', 'HEAD'], text=True).strip()
     status = subprocess.check_output(['git', '-C', str(sdk_source), 'status', '--porcelain', '--',
                                       'SDK', 'docs/public_api', 'tools/http-api'], text=True)
-    provenance = {'source': 'cv-610-pub/SDK', 'snapshot_date': '2026-11-27',
+    provenance = {'source': 'cv-610-pub/SDK', 'snapshot_date': '2026-12-10',
                   'api_tag': 'v2.0.0', 'sdk_source_kind': 'reviewed host working-tree snapshot; not part of firmware tag',
                   'documentation_scope': 'public-client',
                   'application_head': head, 'working_tree_modified': bool(status.strip()),

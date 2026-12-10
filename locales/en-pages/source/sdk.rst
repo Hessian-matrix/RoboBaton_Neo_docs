@@ -28,10 +28,10 @@ It’s an application client  SDK，Board level with kernel, system mirror and c
    First experience available. :doc:`api-examples`，No need to install  SDK。
 
 :doc:`ros` · ROS 1
-   Independence  catkin Example package, release mileage, compress images and original source time.
+   Publishes odometry, compressed images, IMU, CameraInfo, calibration parameters and original device headers.
 
 :doc:`ros2` · ROS 2
-   Independence  ament_python Example package, release mileage, compress images and original source time.
+   Publishes odometry, compressed images, IMU, CameraInfo, calibration parameters and original device headers.
 
 :doc:`sdk-stm32` · STM32
    C99 MAVLink 2 Decoder with  Cube HAL Accept fit.
@@ -56,7 +56,7 @@ Press  frame_id / child_frame_id It’s not an explanation. It’s not a direct 
 
 HTTP Time from device  CLOCK_MONOTONIC_RAW，No, it’s not.  UTC。Retention of serial number  uint64 Decimal string,
 No float-point conversion is permitted. null The position, speed or time indicates that it is not available and cannot be replaced by zero.
-ROS Example: Use host release time to send another original device  header；The clock sync is completed when a precise integration is required.
+ROS timestamps use a fixed host ROS time captured at node startup plus the device-relative timestamp. All sensors share this anchor, without subtracting the first device sample. Original headers are also published. This is not UTC synchronization.
 
 Directory and Validation Border
 ---------------------------------

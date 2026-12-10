@@ -231,6 +231,8 @@ class SDKTest(unittest.TestCase):
 
     def test_ros_bounded_worker(self):
         samples = Samples.__new__(Samples)
+        samples.channel = "odometry"
+        samples.error = None
         samples.items = queue.Queue(maxsize=1)
         for index in range(100):
             samples._put(index)

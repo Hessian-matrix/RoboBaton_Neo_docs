@@ -8,7 +8,7 @@ See :doc:`maintenance` for the latest firmware and previous releases. Current fi
 V2.2.0 feature descriptions follow the supplied release notes. The API contract and SDK snapshots below have not yet been revalidated against this release.
 This interface documentation targets the formal v2.0.0 tag, application commit
 ``79881b5992f8378ea3eb9d5e9578dc8baf733e6f`` （2026-11-26）。
-The SDK is a separate host source snapshot dated 2026-11-27, including the new recording parser; it is not presented as source from the firmware tag.
+The SDK is a separate host source snapshot dated 2026-12-10, including the recording parser and ROS IMU / CameraInfo publishers; it is not presented as source from the firmware tag.
 See :doc:`sdk` for provenance and file checksums and :doc:`api-reference` for the contract.
 
 These descriptions do not automatically prove that the same construction has been installed on the device.
