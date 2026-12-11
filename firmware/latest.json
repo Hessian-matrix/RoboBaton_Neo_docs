@@ -1,10 +1,10 @@
 {
-  "version": "2.2.0",
-  "tag": "v2.2.0",
-  "file": "v2.2.0/RoboBaton-Neo.viofw",
-  "notes": "1、实体按键 SW2 支持自定义彩色录制。 可沿用当前彩色输出，也可单独设置 MJPEG、H.264 或 H.265；保存按键预设不会改变当前推流。\n2、优化网页端界面在小屏上面的显示效果。\n3、优化VIO性能，在几乎匀速运动时效果更优。",
-  "url": "https://hessian-matrix.github.io/RoboBaton_Neo_docs/firmware/v2.2.0/RoboBaton-Neo.viofw",
-  "sha256": "1892b2551a8033ac4699f20ca8bb39e1b84175671db9d709ba86728c6dbecc44",
-  "size": 14709910,
-  "published_at": "2026-12-04T06:38:16Z"
+  "version": "2.2.1",
+  "tag": "v2.2.1",
+  "file": "v2.2.1/RoboBaton-Neo.viofw",
+  "notes": "提高了 VIO 精度和鲁棒性。",
+  "url": "https://hessian-matrix.github.io/RoboBaton_Neo_docs/firmware/v2.2.1/RoboBaton-Neo.viofw",
+  "sha256": "52115b4ebeb7f8ad2861a1c51714035195945fab491f2765bdcc76037b767bfe",
+  "size": 14709298,
+  "published_at": "2026-12-11T01:23:55Z"
 }
