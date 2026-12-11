@@ -35,5 +35,6 @@
   "优化VIO性能，在几乎匀速运动时效果更优。": "Improved VIO performance during near-constant-velocity motion.",
   "SW2 彩色录制预设": "SW2 color recording preset",
   "实体按键彩色录制": "Color recording with the physical button",
-  "V2.2.0 功能说明依据本次固件发布说明；下列接口契约与 SDK 快照尚未按新版本重新核验。": "V2.2.0 feature descriptions follow the supplied release notes. The API contract and SDK snapshots below have not yet been revalidated against this release."
+  "V2.2.0 功能说明依据本次固件发布说明；下列接口契约与 SDK 快照尚未按新版本重新核验。": "V2.2.0 feature descriptions follow the supplied release notes. The API contract and SDK snapshots below have not yet been revalidated against this release.",
+  "提高了 VIO 精度和鲁棒性。": "Improved VIO accuracy and robustness."
 }

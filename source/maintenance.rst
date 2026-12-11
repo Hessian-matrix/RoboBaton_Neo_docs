@@ -4,22 +4,18 @@
 固件下载
 --------
 
-当前最新版本为 V2.2.0（2026-12-04）。
+当前最新版本为 V2.2.1（2026-12-11）。
 
 * `下载最新固件 <https://hessian-matrix.github.io/RoboBaton_Neo_docs/firmware/latest/RoboBaton-Neo.viofw>`_
 * `下载 SHA256 校验文件 <https://hessian-matrix.github.io/RoboBaton_Neo_docs/firmware/latest/RoboBaton-Neo.viofw.sha256>`_
-* `V2.2.0 版本详情 <https://github.com/Hessian-matrix/RoboBaton_Neo_docs/releases/tag/v2.2.0>`_ · `全部历史版本 <https://github.com/Hessian-matrix/RoboBaton_Neo_docs/releases>`_
+* `V2.2.1 版本详情 <https://github.com/Hessian-matrix/RoboBaton_Neo_docs/releases/tag/v2.2.1>`_ · `全部历史版本 <https://github.com/Hessian-matrix/RoboBaton_Neo_docs/releases>`_
 
 最新固件及校验文件使用固定链接，后续版本发布后无需更换网址。需要指定版本时，从历史版本页面下载。
 
-V2.2.0
+V2.2.1
 --------
 
-* 实体按键 SW2 支持自定义彩色录制。 可沿用当前彩色输出，也可单独设置 MJPEG、H.264 或 H.265；保存按键预设不会改变当前推流。
-
-* 优化网页端界面在小屏上面的显示效果。
-
-* 优化VIO性能，在几乎匀速运动时效果更优。
+* 提高了 VIO 精度和鲁棒性。
 
 旧版网页若没有检查新版本的入口，请手动下载并上传更新包。下方截图和视频为较早版本演示，按钮名称与布局以当前设备为准。
 

@@ -4,22 +4,18 @@ Firmware updates and restart
 Firmware downloads
 --------------------
 
-The latest version is  V2.2.0（2026-12-04）。
+The latest version is  V2.2.1（2026-12-11）。
 
 * `Download latest firmware <https://hessian-matrix.github.io/RoboBaton_Neo_docs/firmware/latest/RoboBaton-Neo.viofw>`_
 * `Download  SHA256 Checksum file <https://hessian-matrix.github.io/RoboBaton_Neo_docs/firmware/latest/RoboBaton-Neo.viofw.sha256>`_
-* `V2.2.0 Release details <https://github.com/Hessian-matrix/RoboBaton_Neo_docs/releases/tag/v2.2.0>`_ · `All releases <https://github.com/Hessian-matrix/RoboBaton_Neo_docs/releases>`_
+* `V2.2.1 Release details <https://github.com/Hessian-matrix/RoboBaton_Neo_docs/releases/tag/v2.2.1>`_ · `All releases <https://github.com/Hessian-matrix/RoboBaton_Neo_docs/releases>`_
 
 The firmware and checksum links always point to the latest release. For a specific version, open the release history.
 
-V2.2.0
+V2.2.1
 --------
 
-* The SW2 physical button now supports custom color recording. Use the current color output settings or configure MJPEG, H.264 or H.265 separately. Saving a button preset does not change the current stream.
-
-* Improved the web interface layout on small screens.
-
-* Improved VIO performance during near-constant-velocity motion.
+* Improved VIO accuracy and robustness.
 
 If an older web interface has no update-check option, download the package and upload it manually. Screenshots and videos below show an earlier version; use the controls shown on your current device.
 
