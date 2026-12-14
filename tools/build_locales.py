@@ -78,7 +78,7 @@ def add_switch(path,locale):
     if locale == 'en':
         # Invalidate cached Chinese screenshots at the old English image URLs.
         reviewed = json.loads((ROOT/'locales/english-images.json').read_text(encoding='utf8'))['images']
-        for node in soup.select('img[src], a.image-reference[href]'):
+        for node in soup.select('img[src], a.image-reference[href], a.page-preview[href]'):
             attr = 'src' if node.name == 'img' else 'href'
             value = node[attr].split('?')[0]
             name = Path(value).name

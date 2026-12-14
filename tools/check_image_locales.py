@@ -21,7 +21,7 @@ for name, values in manifest.items():
 for locale, prefix, key in [('en', '', 'english_sha256'), ('zh', 'zh', 'chinese_sha256')]:
     for page in (SITE/prefix/'docs').glob('*.html'):
         soup = BeautifulSoup(page.read_text(encoding='utf8'), 'html.parser')
-        for node in soup.select('img[src], a.image-reference[href]'):
+        for node in soup.select('img[src], a.image-reference[href], a.page-preview[href]'):
             url = urlsplit(node.get('src') or node['href'])
             name = Path(url.path).name
             if name not in manifest:
