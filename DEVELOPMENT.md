@@ -94,3 +94,8 @@ Python 网页执行使用 python-runtime.js 和 python-worker.js，按需加载 
 运行 node tools/check_integration.cjs 检查输入校验、下载及响应式布局；运行 node tools/check_lessons.cjs 检查后续课程交互。
 
 四章统一在 quick-start.html 纵向滚动阅读。后续章节使用同源内嵌页面，隐藏重复导航并以 ResizeObserver/postMessage 同步高度；父页校验来源与窗口身份，避免章节内滚动。切换章内步骤及跨章导航保留各章状态；独立地址继续可访问。
+
+
+## English documentation images
+
+English screenshots and annotated hardware drawings live in locales/en-media/source/_static/manual. The reviewed raster hashes are recorded in locales/english-images.json. Use a reviewed public UI snapshot with NEO_APP_ROOT and tools/capture_english_images.cjs; the fixture intercepts device requests and the browser locale must be en-US so native file controls are English. Render English callouts with tools/render_english_images.py. Keep Chinese source images unchanged. Review visible text and callout placement, then run tools/check_image_locales.py after the bilingual build. The check covers both inline images and expanded links; content hashes invalidate previously cached Chinese images.

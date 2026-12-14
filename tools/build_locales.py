@@ -75,6 +75,16 @@ def add_switch(path,locale):
     soup=BeautifulSoup(path.read_text(encoding='utf8'),'html.parser')
     if not soup.html or not soup.body:return
     soup.html['lang']='en' if locale=='en' else 'zh-CN'
+    if locale == 'en':
+        # Invalidate cached Chinese screenshots at the old English image URLs.
+        reviewed = json.loads((ROOT/'locales/english-images.json').read_text(encoding='utf8'))['images']
+        for node in soup.select('img[src], a.image-reference[href]'):
+            attr = 'src' if node.name == 'img' else 'href'
+            value = node[attr].split('?')[0]
+            name = Path(value).name
+            if name in reviewed:
+                node[attr] = value + '?v=' + reviewed[name]['english_sha256'][:12]
+
     if locale == 'zh':
         for attr in ('href', 'src'):
             for node in soup.select(f'[{attr}^="{SHARED}/"]'):

@@ -1,0 +1,45 @@
+{
+  "description": "Reviewed English raster illustrations. UI captures use simulated data; hardware drawings retain the original geometry.",
+  "images": {
+    "page-buttonTab-annotated.png": {
+      "english_sha256": "f6f56ad26e5187c17bd9f2ee1c09215bbf5b55039f278c10fd00eb2e1329c0ac",
+      "chinese_sha256": "745f3f8649033efb1ea087ff5ba0ae2ab89bbf1aab37176784fa917a2ad4d471"
+    },
+    "page-calibrationTab-annotated.png": {
+      "english_sha256": "dd380d62661afa4f07d815fad70744c861768b15e994d4156d715841c7b5ce02",
+      "chinese_sha256": "09c09218d56e68f7dbf0008f685ac064d6ba7a97a6ef17e4b83cc9f9428c4006"
+    },
+    "page-flightTab-annotated.png": {
+      "english_sha256": "e8e871896ca8081b8cab252c0ceb1bd43db25a80969877e6b07504af79884c69",
+      "chinese_sha256": "57be0cdded33f330895db8b0db2c18ae80112b8cd11fc33c39dae3d739d7cb08"
+    },
+    "page-imaging-annotated.png": {
+      "english_sha256": "e422269e95ff1f20515cbdcf58879ceab9fa8fde076b70a4be25192091441aef",
+      "chinese_sha256": "80b98bb8b68648655f9e46dfa2ed526e5142f6c481a57630d2919068c5ce0369"
+    },
+    "page-mountTab-annotated.png": {
+      "english_sha256": "a223a2b749c2351facd1c31d17a3feb418b7f04860eb6d19c42c27bb9453754b",
+      "chinese_sha256": "ade3849302981eb811d687a756c4cb5d290f2467c63cba23ac493f26119a904a"
+    },
+    "page-recordTab-annotated.png": {
+      "english_sha256": "c59cff2df02243162d13fc8e58a7284b59a58c27b5bc6cef9c41412e5ca33bc1",
+      "chinese_sha256": "6eb5b7c11e0c963e4829ec20743ff6f587810532ec1977346d5015895e43e8f5"
+    },
+    "page-updateTab-annotated.png": {
+      "english_sha256": "d3c660c2321f142ca3834a9abf686f92dd2f765ff64daabf52dfff645a144f2f",
+      "chinese_sha256": "1e8ec6cf5ce98ed53415b42dc97ff52f91ef12ccb2d61150f118a9cbfa5ffc22"
+    },
+    "page-vioTab-annotated.png": {
+      "english_sha256": "52e7a77c38a98a68b369a3649273574bfec38b0712261e967d3b2e43990bd636",
+      "chinese_sha256": "47b94d476a12514526f252fd5788338d8f6d9e89c609778e5b9a72224b1c134e"
+    },
+    "serial-pin-order.png": {
+      "english_sha256": "e713a933f31a73b97b46ba8826958becdd9bc6aad97a13ebf0a48927972c5d3a",
+      "chinese_sha256": "231195d5a10e904ac1762d26cc1dd54da58a63d7d390a493eae0c65dc9f39de6"
+    },
+    "tf-insertion.png": {
+      "english_sha256": "9fa1d975d47e62b32e54bbfd1d831aca408317e34b93c8eff595194884615f64",
+      "chinese_sha256": "ecb85e44fb75eb1b49124d0c09a6381be5b059dadb101b0b327ff003ad726b6f"
+    }
+  }
+}
