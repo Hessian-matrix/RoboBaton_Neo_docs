@@ -59,11 +59,13 @@ function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(
 new ResizeObserver(resize).observe(host);
 
 const tfCallout=document.getElementById('tf-callout');
+const labels={pins:canvas.getAttribute('aria-label'),usb:canvas.dataset.usbLabel,tf:canvas.dataset.tfLabel};
+const usbMethod=computer.querySelector('.usb-method'),cableLabel=usbMethod.textContent;
 function changeView(next){
  viewElapsed=0;usbElapsed=0;
  if(next==='usb'){usbAuto=!reduced.matches;updateUsbPlay();setUsbTarget('computer')}
  tfAnimation++;mode=next;stage.dataset.mode=mode;document.querySelectorAll('[data-interface-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.interfaceView===mode)));
- canvas.setAttribute('aria-label','Neo 三维接口示意；当前展示'+(mode==='pins'?'6pin接口':mode==='usb'?'Type-C通过USB虚拟网卡连接电脑或兼容手机':'TF卡插入动作示意'));
+ canvas.setAttribute('aria-label',labels[next]);
  pinLabel.hidden=mode!=='pins';computer.hidden=mode!=='usb';tfCallout.hidden=mode!=='tf';card.visible=mode==='tf';arrow.visible=mode==='tf';
  // Reveal the seated card through a translucent housing, not a fabricated machined cutout.
  shell.transparent=mode==='tf';shell.opacity=mode==='tf'?.34:1;shell.depthWrite=mode!=='tf';
@@ -80,7 +82,7 @@ let viewElapsed=0,usbElapsed=0;
 let usbAuto=!reduced.matches;
 
 function updateUsbPlay(){stage.dataset.usbPaused=String(!usbAuto)}
-function setUsbTarget(target){computer.dataset.target=target;computer.querySelectorAll('[data-usb-target]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.usbTarget===target)));computer.querySelector('.usb-method').textContent=target==='phone'?'USB OTG · NCM / RNDIS*':'USB 数据线 · NCM / RNDIS';draw()}
+function setUsbTarget(target){computer.dataset.target=target;computer.querySelectorAll('[data-usb-target]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.usbTarget===target)));usbMethod.textContent=target==='phone'?'USB OTG · NCM / RNDIS*':cableLabel;draw()}
 computer.querySelectorAll('[data-usb-target]').forEach(b=>b.onclick=()=>{viewElapsed=0;usbElapsed=0;usbAuto=false;updateUsbPlay();setUsbTarget(b.dataset.usbTarget)});
 
 let usbVisible=false;new IntersectionObserver(entries=>{usbVisible=entries[0].isIntersecting}).observe(stage);

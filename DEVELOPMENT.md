@@ -32,6 +32,10 @@ Sphinx 的产品介绍从同份产品 HTML 提取文字、规格、表格和来�
 
 首页 CSS/JS 引用带 SHA-256 前 12 位缓存版本；修改资源后运行 `python3 tools/version_assets.py`，检查会拒绝过期哈希。
 
+“应用 / Applications”中的实验室漫游只发布一份模型。更新同一实验室的展示模型时，先审查 GLB 的纹理和元数据，再运行 `python tools/pack_lab.py tmp/lab.glb`。命令保留机位与碰撞布局，更新压缩文件、校验值和查看器资源版本。不要把原始模型、录像、离线站点 ZIP 或审查截图加入 Git。
+
+双语站共用产品模型和三维脚本；界面文字由各自的 HTML 提供。`tools/build_locales.py` 仅发布页面引用的 `web-tutorials` 和 `manual` 媒体。完整素材仍在源码与单语构建中校验。发布前用 `python tools/check_video_locales.py` 检查中英文教程、字幕及实际发布集合。
+
 ## 用户文档维护
 
 ### SDK 接入文档

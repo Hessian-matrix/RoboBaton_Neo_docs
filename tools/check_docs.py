@@ -47,7 +47,7 @@ class Links(HTMLParser):
         super().__init__();self.links=[];self.ids=set();self.feed(text)
     def handle_starttag(self,tag,attrs):
         for key,value in attrs:
-            if key in ('href','src') and value:self.links.append(value)
+            if key in ('href','src','poster') and value:self.links.append(value)
             if key=='id':self.ids.add(value)
 build=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else root/'tmp/docs'
 pages={p.resolve():Links(p.read_text()) for p in build.glob('*.html')}

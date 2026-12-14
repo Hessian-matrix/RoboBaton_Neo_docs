@@ -18,17 +18,45 @@ html[lang=en] .product-metrics small{white-space:normal;max-width:170px;line-hei
 /* Keep the locale control in the header grid, independent of generic nav rules. */
 header.nav{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:28px;min-height:72px;height:auto;padding-block:14px}
 header.nav>.edition{display:none}
-header.nav>.brand{min-width:0;white-space:nowrap}
+header.nav>.brand,.neo-header-inner>.neo-brand{min-width:0;white-space:nowrap;justify-self:start}
+header.nav>nav:not(.locale-switch) a{min-height:44px}
+.site-footer .footer-main nav{flex-wrap:wrap;gap:12px 24px}
 header.nav>nav:not(.locale-switch){display:flex;align-items:center;gap:28px;width:auto;margin:0}
 header.nav>nav.locale-switch,.neo-header-inner>nav.locale-switch{display:inline-flex;justify-self:end;align-items:center;justify-content:flex-start;flex-wrap:nowrap;flex-basis:auto;width:auto;gap:2px;margin:0;padding:0 0 0 18px;border:0;border-left:1px solid #81988c40;border-radius:0;font-size:12px;letter-spacing:0}
 header.nav>nav.locale-switch a,.neo-header-inner>nav.locale-switch a{padding:5px 8px;min-height:30px;box-sizing:border-box;border-radius:5px;line-height:20px}
 .neo-header-inner{gap:20px}
 @media(max-width:760px){
- header.nav{grid-template-columns:minmax(0,1fr) auto;gap:12px 8px;padding:12px 16px!important}
+ header.nav{grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:7px 16px 2px!important}
  header.nav>.brand{grid-column:1;grid-row:1;font-size:17px;gap:5px}
  header.nav>.brand .neo-mark{width:25px;height:25px;flex-basis:25px;margin:0}
  header.nav>nav.locale-switch{grid-column:2;grid-row:1;padding-left:8px;order:0}
  header.nav>nav:not(.locale-switch){grid-column:1 / -1;grid-row:2;justify-content:center;gap:28px;font-size:12px;order:0}
  header.nav>nav.locale-switch a{padding:4px 6px}
  .neo-header-inner>nav.locale-switch{padding-left:8px}
+}
+/* Keep all four destinations on the same row as the language changes. */
+@media(max-width:900px){
+ header.nav{column-gap:16px}
+ header.nav>nav:not(.locale-switch){gap:16px}
+ .neo-header-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:7px 16px 2px!important}
+ header.nav>nav.locale-switch a,.neo-header-inner>nav.locale-switch a{min-width:36px;min-height:38px;justify-content:center}
+ .neo-header-inner>.neo-navigation a:not(.neo-search-link){min-height:44px;display:inline-flex;align-items:center}
+ .neo-header-inner>.neo-brand{grid-column:1;grid-row:1;font-size:18px}
+ .neo-header-inner>.locale-switch{grid-column:2;grid-row:1}
+ .neo-header-inner>.neo-navigation{grid-row:2;grid-column:1/-1;width:100%;flex-wrap:nowrap;justify-content:center;gap:clamp(10px,3vw,28px)!important}
+ .neo-navigation .neo-search-link{margin:0}
+ :root{--pst-header-height:100px}
+}
+@media(max-width:520px){
+ header.nav>nav:not(.locale-switch),.neo-header-inner>.neo-navigation{gap:0!important;justify-content:space-between;width:100%}
+ .neo-header-inner>.neo-navigation a{font-size:12px}
+ .neo-navigation .neo-search-link{font-size:0!important;padding:9px 7px}
+ .neo-navigation .neo-search-link::before{content:"";display:block;width:14px;height:14px;border:1.8px solid;border-radius:50%;margin:0 3px 3px 0}
+ .neo-navigation .neo-search-link::after{content:"";display:block;width:7px;height:2px;margin:-4px 0 0 11px;transform:rotate(45deg);background:currentColor}
+}
+@media(max-width:380px){
+ html[lang=en] header.nav>nav:not(.locale-switch),html[lang=en] .neo-header-inner>.neo-navigation a{font-size:11px}
+ header.nav{padding-inline:12px!important}
+ .neo-header-inner{padding-inline:10px!important}
+ .neo-header-inner>.neo-brand{font-size:16px}
 }

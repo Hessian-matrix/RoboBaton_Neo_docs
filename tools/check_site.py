@@ -1,10 +1,13 @@
 """Check the original site assets, navigation and Sphinx synchronization."""
+import gzip
 import hashlib
 import json
 import re
+import zlib
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
+from pack_lab import decode
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / 'tmp/site'
@@ -25,7 +28,9 @@ class Page(HTMLParser):
         self.text.append(data)
 
 names = json.loads((ROOT / 'site-manifest.json').read_text())
-assert {p.name for p in SITE.iterdir()} == set(names) | {'.nojekyll', 'docs'}
+assert {p.name for p in SITE.iterdir()} == {Path(n).parts[0] for n in names} | {'.nojekyll', 'docs'}
+assert {p.relative_to(SITE).as_posix() for p in SITE.rglob('*')
+        if p.is_file() and not p.is_relative_to(DOCS)} == set(names) | {'.nojekyll'}
 assert not any(path.suffix.lower() in {'.exe', '.msi', '.msix'} for path in SITE.rglob('*') if path.is_file())
 assert (DOCS / 'searchindex.js').is_file()
 assert (DOCS / 'search.html').is_file()
@@ -36,6 +41,19 @@ for name in names:
     assert data == (ROOT / 'site' / name).read_bytes(), name
     if name == 'neo_connect.py':
         assert data == (ROOT / 'connector/neo_connect.py').read_bytes()
+    if name == 'neo-lab/scene.bin':
+        metadata = (SITE / 'neo-lab/scene-data.js').read_text(encoding='utf8')
+        scene = json.loads(metadata.strip().removeprefix('export default ').removesuffix(';'))
+        packed = gzip.decompress(data)
+        assert len(data) == scene['bytes'] and len(packed) == scene['length'], name
+        assert zlib.crc32(packed) == scene['crc'], name
+        model = decode(packed)
+        assert model[:4] == b'glTF' and hashlib.sha256(model).hexdigest() == scene['sha256'], name
+        del packed, model
+        continue
+    if name.endswith('.webp'):
+        assert data[:4] == b'RIFF' and data[8:12] == b'WEBP', name
+        continue
     if name.endswith('.glb'):
         assert data[:4] == b'glTF', name
         continue
@@ -66,9 +84,10 @@ for name in names:
         parsed = urlsplit(link)
         if parsed.scheme or parsed.netloc or not parsed.path:
             continue
-        assert Path(parsed.path).as_posix() in names or parsed.path == 'docs/' or (parsed.path.startswith('docs/') and (SITE / parsed.path).exists()), (name, link)
+        asset = ((SITE / name).parent / parsed.path).resolve().relative_to(SITE).as_posix()
+        assert asset in names or (asset.startswith('docs/') or asset == 'docs') and (SITE / asset).exists(), (name, link)
         if parsed.query.startswith('v='):
-            digest = hashlib.sha256((SITE / parsed.path).read_bytes()).hexdigest()[:12]
+            digest = hashlib.sha256((SITE / asset).read_bytes()).hexdigest()[:12]
             assert digest == parsed.query[2:], (name, 'stale cache hash', link)
 for filename in ['index.html', 'quick-start.html']:
     page = Page((SITE / filename).read_text())

@@ -7,6 +7,7 @@ import subprocess
 import sys
 from pathlib import Path
 from bs4 import BeautifulSoup
+from build_site import SHARED, SHARED_CAD, copy_assets
 from localization import ROOT, TEXT_SUFFIXES, translate, load_catalogue, HAN
 
 WORK = ROOT/'tmp/locales/en'
@@ -27,6 +28,8 @@ def prepare_english():
         for source in (ROOT/directory).rglob('*'):
             if not source.is_file() or '__pycache__' in source.parts:continue
             relative = source.relative_to(ROOT)
+            if directory == 'site' and (relative.parts[1] == SHARED or source.name in SHARED_CAD):
+                continue
             target = WORK.joinpath(*(mapping.get(part,part) for part in relative.parts))
             target.parent.mkdir(parents=True,exist_ok=True)
             authored = ROOT/'locales/en-pages'/relative
@@ -62,7 +65,7 @@ def prepare_english():
     for path in (WORK/'site').glob('*.html'):
         text=path.read_text()
         def version(match):
-            file=WORK/'site'/match[1]
+            file=(ROOT if match[1] in SHARED_CAD else WORK)/'site'/match[1]
             return match[1]+'?v='+hashlib.sha256(file.read_bytes()).hexdigest()[:12] if file.is_file() else match[0]
         text=re.sub(r'([A-Za-z0-9_.-]+\.(?:js|css))\?v=[0-9a-f]+',version,text)
         path.write_text(text)
@@ -72,6 +75,13 @@ def add_switch(path,locale):
     soup=BeautifulSoup(path.read_text(encoding='utf8'),'html.parser')
     if not soup.html or not soup.body:return
     soup.html['lang']='en' if locale=='en' else 'zh-CN'
+    if locale == 'zh':
+        for attr in ('href', 'src'):
+            for node in soup.select(f'[{attr}^="{SHARED}/"]'):
+                node[attr] = '../' + node[attr]
+        for script in soup.select('script[src]'):
+            if script['src'].partition('?')[0] in SHARED_CAD:
+                script['src'] = '../' + script['src']
     relative=path.relative_to(OUTPUT)
     page_parts=relative.parts if locale=='en' else relative.parts[1:]
     peer=Path('zh',*page_parts) if locale=='en' else Path(*page_parts)
@@ -96,6 +106,30 @@ def add_switch(path,locale):
         soup.head.append(soup.new_tag('link',rel='alternate',hreflang=language,href=url))
     path.write_text(str(soup),encoding='utf8')
 
+def copy_docs(source, target):
+    # Sphinx copies the entire authoring library, including the input recordings
+    # used to edit the published lessons. Only filter the two static media folders.
+    media = {source/'_static'/name for name in ('web-tutorials', 'manual')}
+    assets = set()
+    for page in source.rglob('*.html'):
+        assets.update(re.findall(r'_static/(?:web-tutorials|manual)/[\w.-]+', page.read_text(encoding='utf8')))
+    for path in assets:
+        if not (source / path).is_file():
+            raise FileNotFoundError(f'Missing documentation media: {path}')
+    defaults = shutil.ignore_patterns('.doctrees', '.buildinfo', '_sources', '*.map')
+
+    def exclude(directory, names):
+        ignored = defaults(directory, names)
+        folder = Path(directory)
+        if folder in media:
+            for name in names:
+                if Path(name).suffix in {'.webm', '.vtt', '.jpg', '.png', '.webp', '.svg'}:
+                    if (folder / name).relative_to(source).as_posix() not in assets:
+                        ignored.add(name)
+        return ignored
+
+    shutil.copytree(source, target, ignore=exclude)
+
 def main():
     prepare_english()
     for source,dest,language in [(ROOT/'source',ROOT/'tmp/docs-zh','zh_CN'),(WORK/'source',ROOT/'tmp/docs-en','en')]:
@@ -103,11 +137,10 @@ def main():
     if OUTPUT.exists():
         assert OUTPUT.resolve()==ROOT/'tmp/site' and not OUTPUT.is_symlink()
         shutil.rmtree(OUTPUT)
-    names=json.loads((ROOT/'site-manifest.json').read_text())
     for locale,source,docs,target in [('en',WORK/'site',ROOT/'tmp/docs-en',OUTPUT),('zh',ROOT/'site',ROOT/'tmp/docs-zh',OUTPUT/'zh')]:
         target.mkdir(parents=True,exist_ok=True)
-        for name in names:shutil.copyfile(source/name,target/name)
-        shutil.copytree(docs,target/'docs',ignore=shutil.ignore_patterns('.doctrees','.buildinfo','_sources','*.map'))
+        copy_assets(source, target)
+        copy_docs(docs, target/'docs')
         for page in list(target.glob('*.html'))+list((target/'docs').glob('*.html')):add_switch(page,locale)
     for name in ('locale.css','locale.js'):shutil.copyfile(ROOT/'locales'/name,OUTPUT/name)
     (OUTPUT/'.nojekyll').touch()

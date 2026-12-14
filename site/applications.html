@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>应用 | RoboBaton Neo</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='18 26 60 60'%3E%3Cpath d='M62 31.751 A28 28 0 1 0 72.249 42 M38 66.5 V45.5 L58 66.5 V45.5' stroke='%23397d63' fill='none' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='67.799' cy='36.201' r='3.2' fill='%23397d63'/%3E%3C/svg%3E">
+  <meta name="description" content="探索用 RoboBaton Neo 录制数据重建的三维实验室。">
+  <link rel="stylesheet" href="style.css?v=cf93a335847d">
+  <link rel="stylesheet" href="mason-theme.css?v=7f14b3751281">
+  <link rel="stylesheet" href="applications.css?v=b0999b2335ca">
+  <link rel="stylesheet" href="showcase.css?v=f4742c43be06">
+  <script defer src="showcase.js?v=8fb923a284e4"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="nav"><a class="brand" href="index.html" aria-label="RoboBaton Neo 首页"><svg class="neo-mark" width="32" height="32" viewBox="18 26 60 60" fill="none" aria-hidden="true" focusable="false"><path d="M62 31.751 A28 28 0 1 0 72.249 42" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M38 66.5 V45.5 L58 66.5 V45.5" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="67.799" cy="36.201" r="3.2" fill="currentColor"/></svg>RoboBaton <b>Neo</b></a>
+  <nav aria-label="主导航"><a href="index.html">产品介绍</a><a href="quick-start.html">快速开始</a><a href="docs/">文档</a><a href="applications.html" aria-current="page">应用</a></nav>
+  <span class="edition"><i></i> 视觉惯性定位</span>
+</header>
+<main class="showcase" id="main">
+  <h1 class="sr-only">应用</h1>
+  <article id="neo-lab" data-application aria-labelledby="lab-title">
+    <div class="tour-preview">
+      <div class="tour-copy">
+        <p class="tour-category"><span>01</span>空间重建</p>
+        <h2 id="lab-title">实验室三维漫游</h2>
+        <p class="tour-summary">这间三维实验室根据 RoboBaton Neo 拍摄的画面重建。点击图中标记，或在 16 个机位间切换，看看机器人和工作台的布局。</p>
+        <div class="tour-actions">
+          <a class="tour-launch" data-tour href="neo-lab/index.html?lang=zh-CN">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>
+            进入三维漫游
+          </a>
+          <a class="tour-link" href="neo-lab/index.html?lang=zh-CN" target="_blank" rel="noopener">在新窗口打开 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <figure class="tour-figure">
+        <img src="neo-lab/cover.webp?v=bdf9a03a8de0" width="1600" height="1263" alt="实验室剖面图，展示工位、打印区和移动机器人试验场" fetchpriority="high">
+        <a class="tour-point" style="--x:11%;--y:40%" href="neo-lab/index.html?lang=zh-CN&amp;shot=5" data-tour><span>打印工坊</span></a>
+        <a class="tour-point" style="--x:74%;--y:47%" href="neo-lab/index.html?lang=zh-CN&amp;shot=8" data-tour><span>试验场</span></a>
+        <a class="tour-point" style="--x:34%;--y:71%" href="neo-lab/index.html?lang=zh-CN&amp;shot=2" data-tour><span>临窗工位</span></a>
+      </figure>
+    </div>
+    <div class="tour-stage" hidden>
+      <div class="tour-toolbar">
+        <h2 id="lab-active-title">实验室三维漫游</h2>
+        <a class="tour-link" href="neo-lab/index.html?lang=zh-CN" target="_blank" rel="noopener">在新窗口打开 <span aria-hidden="true">↗</span></a>
+        <button class="tour-close" type="button"><span aria-hidden="true">×</span> 返回概览</button>
+      </div>
+    </div>
+    <section class="skill-row" aria-labelledby="lab-skill">
+      <svg class="skill-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="m16 3 13 7-13 7L3 10zM3 16l13 7 13-7M3 22l13 7 13-7"/></svg>
+      <div class="skill-description">
+        <h2 id="lab-skill">三维重建 Skill <span class="skill-status">即将推出</span></h2>
+        <p>用自己的录制数据，在电脑上重建可漫游的三维场景。</p>
+      </div>
+      <div class="skill-guides">
+        <a href="docs/recording.html">录制指南 <span aria-hidden="true">→</span></a>
+        <a href="docs/recording-tools.html">解析录制数据 <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </article>
+</main>
+</body>
+</html>

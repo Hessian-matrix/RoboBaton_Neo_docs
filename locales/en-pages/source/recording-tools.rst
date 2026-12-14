@@ -1,6 +1,10 @@
 Parse recorded data
 ===================
 
+.. raw:: html
+
+   <p>See what you can build from a recording. <a href="../applications.html#neo-lab">Explore the lab in 3D →</a></p>
+
 Download and run
 ----------------
 

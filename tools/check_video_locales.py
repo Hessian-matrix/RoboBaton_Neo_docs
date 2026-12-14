@@ -9,11 +9,13 @@ catalog=json.loads((zh/'catalog.json').read_text(encoding='utf8'))
 english=json.loads((root/'tmp/locales/en/source/_static/web-tutorials/catalog.json').read_text(encoding='utf8'))
 byid={x['id']:x for g in english for x in g['lessons']}
 count=0
+published=set()
 for group in catalog:
     if group['id'] in ('navigation','first-run','examples'):continue
     for lesson in group['lessons']:
         identity=lesson['id']
         if identity not in group['publishedLessons']:continue
+        published.add(identity)
         translated=byid[identity]
         assert lesson['duration']==translated['duration'],identity
         assert lesson.get('sourceLessons')==translated.get('sourceLessons'),identity
@@ -27,6 +29,9 @@ for group in catalog:
         assert not re.search('[一-鿿]',(en/(identity+'.vtt')).read_text(encoding='utf8'))
         count+=1
 for prefix,lang,label in [('', 'en','English'),('zh','zh-CN','简体中文')]:
+    media = root/'tmp/site'/prefix/'docs/_static/web-tutorials'
+    for ext in ('webm', 'jpg', 'vtt'):
+        assert {file.stem for file in media.glob('*.' + ext)} == published, (prefix, ext)
     for file in (root/'tmp/site'/prefix/'docs').glob('*.html'):
         soup=BeautifulSoup(file.read_text(encoding='utf8'),'html.parser')
         for track in soup.select('video track'):

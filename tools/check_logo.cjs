@@ -6,7 +6,7 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
 const root = path.resolve(__dirname, '..');
 const site = path.join(root, 'tmp/site');
 const output = path.join(root, 'release/neo-logo-refined');
-const pages = ['index.html', 'quick-start.html', 'integration.html', 'robot-mounting.html', 'calibration-guide.html', 'docs/index.html'];
+const pages = ['index.html', 'quick-start.html', 'integration.html', 'robot-mounting.html', 'calibration-guide.html', 'applications.html', 'docs/index.html'];
 const types = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css'};
 const server = http.createServer((request, response) => {
     const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
