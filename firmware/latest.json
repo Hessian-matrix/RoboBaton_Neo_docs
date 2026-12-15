@@ -1,10 +1,10 @@
 {
-  "version": "2.2.1",
-  "tag": "v2.2.1",
-  "file": "v2.2.1/RoboBaton-Neo.viofw",
-  "notes": "提高了 VIO 精度和鲁棒性。",
-  "url": "https://hessian-matrix.github.io/RoboBaton_Neo_docs/firmware/v2.2.1/RoboBaton-Neo.viofw",
-  "sha256": "52115b4ebeb7f8ad2861a1c51714035195945fab491f2765bdcc76037b767bfe",
-  "size": 14709298,
-  "published_at": "2026-12-11T01:23:55Z"
+  "version": "2.2.4",
+  "tag": "v2.2.4",
+  "file": "v2.2.4/RoboBaton-Neo.viofw",
+  "notes": "[zh-CN]\n1. 固件更新前，网页会列出阻止更新的任务，如 VIO、录制、数据订阅和文件下载，并提示如何处理。\n2. 修复俯仰角接近 ±90° 时保存安装补偿出现的角度跳变，调整安装位置时保留原有角度。\n3. 优化实时姿态显示和三维安装预览，减少角度跳变。\n4. 优化 VIO 算法，提高急转、冲击及反弹场景下的定位精度和鲁棒性。\n\n[zh-Hant]\n1. 韌體更新前，網頁會列出阻止更新的工作，如 VIO、錄製、資料訂閱和檔案下載，並提示如何處理。\n2. 修正俯仰角接近 ±90° 時儲存安裝補償產生的角度跳變，調整安裝位置時保留原有角度。\n3. 改善即時姿態顯示與三維安裝預覽，減少角度跳變。\n4. 優化 VIO 演算法，提高急轉、衝擊及反彈情境下的定位精度和穩健性。\n\n[en]\n1. Before a firmware update, the web page lists tasks blocking the update, such as VIO, recording, data subscriptions and file downloads, and explains what to do.\n2. Fixed angle jumps when saving mounting settings near ±90° pitch. Changing the mounting position now preserves the original angles.\n3. Reduced angle jumps in the live orientation display and 3D mounting preview.\n4. Improved VIO positioning accuracy and robustness during sharp turns, impacts and rebounds.",
+  "url": "https://hessian-matrix.github.io/RoboBaton_Neo_docs/firmware/v2.2.4/RoboBaton-Neo.viofw",
+  "sha256": "edd125ff9c787f1f0cb385e4ab10227085680be6f4feeb701efc3aed6b19122e",
+  "size": 14710379,
+  "published_at": "2026-12-15T02:42:40Z"
 }

@@ -4,22 +4,25 @@ Firmware updates and restart
 Firmware downloads
 --------------------
 
-The latest version is  V2.2.1（2026-12-11）。
+The latest version is V2.2.4 (2026-12-15).
 
 * `Download latest firmware <https://hessian-matrix.github.io/RoboBaton_Neo_docs/firmware/latest/RoboBaton-Neo.viofw>`_
-* `Download  SHA256 Checksum file <https://hessian-matrix.github.io/RoboBaton_Neo_docs/firmware/latest/RoboBaton-Neo.viofw.sha256>`_
-* `V2.2.1 Release details <https://github.com/Hessian-matrix/RoboBaton_Neo_docs/releases/tag/v2.2.1>`_ · `All releases <https://github.com/Hessian-matrix/RoboBaton_Neo_docs/releases>`_
+* `Download the SHA-256 checksum <https://hessian-matrix.github.io/RoboBaton_Neo_docs/firmware/latest/RoboBaton-Neo.viofw.sha256>`_
+* `V2.2.4 release details <https://github.com/Hessian-matrix/RoboBaton_Neo_docs/releases/tag/v2.2.4>`_ · `All releases <https://github.com/Hessian-matrix/RoboBaton_Neo_docs/releases>`_
 
 The firmware and checksum links always point to the latest release. For a specific version, open the release history.
 
-V2.2.1
+V2.2.4
 --------
 
-* Improved VIO accuracy and robustness.
+* Before a firmware update, the web page lists tasks blocking the update, such as VIO, recording, data subscriptions and file downloads, and explains what to do.
+* Fixed angle jumps when saving mounting settings near ±90° pitch. Changing the mounting position now preserves the original angles.
+* Reduced angle jumps in the live orientation display and 3D mounting preview.
+* Improved VIO positioning accuracy and robustness during sharp turns, impacts and rebounds.
 
 If an older web interface has no update-check option, download the package and upload it manually. Screenshots and videos below show an earlier version; use the controls shown on your current device.
 
-After downloading, select ``RoboBaton-Neo.viofw``，on the device’s update page. Upload, wait for validation, install, then restart when prompted.
+On the device’s update page, select and upload ``RoboBaton-Neo.viofw``. Once the file passes validation, install it and restart when prompted.
 Confirm the version shown by the device and read the release notes. Keep power stable throughout installation.
 
 .. figure:: _static/manual/page-updateTab-annotated.png

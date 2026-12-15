@@ -36,5 +36,6 @@
   "SW2 彩色录制预设": "SW2 color recording preset",
   "实体按键彩色录制": "Color recording with the physical button",
   "V2.2.0 功能说明依据本次固件发布说明；下列接口契约与 SDK 快照尚未按新版本重新核验。": "V2.2.0 feature descriptions follow the supplied release notes. The API contract and SDK snapshots below have not yet been revalidated against this release.",
-  "提高了 VIO 精度和鲁棒性。": "Improved VIO accuracy and robustness."
+  "提高了 VIO 精度和鲁棒性。": "Improved VIO accuracy and robustness.",
+  "只调整安装位置时，原有安装角度会保留。俯仰角接近 ±90° 时，可在三维预览中核对姿态，再保存安装补偿。": "Changing only the mounting position preserves the existing angles. When the pitch is close to ±90°, check the orientation in the 3D preview before saving the mounting settings."
 }
