@@ -7,7 +7,7 @@ import subprocess
 import sys
 from pathlib import Path
 from bs4 import BeautifulSoup
-from build_site import SHARED, SHARED_CAD, copy_assets
+from build_site import SHARED, SHARED_CAD, copy_assets, publish_ai
 from localization import ROOT, TEXT_SUFFIXES, translate, load_catalogue, HAN
 
 WORK = ROOT/'tmp/locales/en'
@@ -86,6 +86,9 @@ def add_switch(path,locale):
                 node[attr] = value + '?v=' + reviewed[name]['english_sha256'][:12]
 
     if locale == 'zh':
+        # Both the product pages and the nested documentation share one ZIP.
+        for link in soup.select('a[href^="ai/"], a[href^="../ai/"]'):
+            link['href'] = '../' + link['href']
         for attr in ('href', 'src'):
             for node in soup.select(f'[{attr}^="{SHARED}/"]'):
                 node[attr] = '../' + node[attr]
@@ -153,6 +156,7 @@ def main():
         copy_docs(docs, target/'docs')
         for page in list(target.glob('*.html'))+list((target/'docs').glob('*.html')):add_switch(page,locale)
     for name in ('locale.css','locale.js'):shutil.copyfile(ROOT/'locales'/name,OUTPUT/name)
+    publish_ai(OUTPUT)
     (OUTPUT/'.nojekyll').touch()
     print('Built English default and Chinese /zh with page-preserving language links.')
 

@@ -1,0 +1,2 @@
+-r source/requirements.txt
+-r ai/mcp/requirements.txt

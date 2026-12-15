@@ -36,6 +36,16 @@ Sphinx 的产品介绍从同份产品 HTML 提取文字、规格、表格和来�
 
 双语站共用产品模型和三维脚本；界面文字由各自的 HTML 提供。`tools/build_locales.py` 仅发布页面引用的 `web-tutorials` 和 `manual` 媒体。完整素材仍在源码与单语构建中校验。发布前用 `python tools/check_video_locales.py` 检查中英文教程、字幕及实际发布集合。
 
+## AI Toolkit
+
+`ai/` 是独立版本的本地工具包。三个技能只能手动调用，安装器不启动 MCP。用户说明由 `source/ai-toolkit.rst` 与 `locales/en-pages/source/ai-toolkit.rst` 维护。更新 `ai/VERSION` 时同步应用页版本及提示词，修改静态资源后刷新内容哈希。不要把训练数据、测试机照片、权重、可执行文件或生成的 ZIP 加入源码。
+
+激活下方统一开发环境后，从 `ai/` 运行 `python -m unittest discover -s tests`。MCP 依赖已包含在开发环境中；安装并将 FFmpeg / FFprobe 加入 PATH 后可覆盖普通视频预览，不需要 GPU、Blender 或设备。没有可选解码器时相应用例会明确跳过。基础工具包仍只需要标准库及随包 SDK，开发依赖不会打进用户 ZIP。
+
+`tools/package_ai.py` 在单语及双语构建时将相同的公开 SDK 子集、查看器许可与工具写入 `tmp/site/ai`；复用仓库来源，不在 `ai/` 再存 SDK 或 Three.js 副本。双语构建后运行 `python tools/check_ai.py`，回读 ZIP、校验清单、中英文入口和隔离安装。工具包不占用固件的 GitHub Release。实机接口变更需另用获准测试机核对，模拟器通过不等同实机验收。
+
+`tmp/` 仅存可重建的站点、测试输出和本机工具缓存，不进入 Git。删除前停止使用对应路径的预览服务和子进程。实机原包、故障复现及必要的验收证据在仓库外保留一份，并记录版本、范围与哈希；不要提交原始图像、设备标识、本机绝对路径、模型或临时虚拟环境。已交付的历史版本与原有 `release/` 记录不随缓存清理删除。
+
 ## 用户文档维护
 
 ### SDK 接入文档
@@ -58,14 +68,22 @@ Sphinx 的产品介绍从同份产品 HTML 提取文字、规格、表格和来�
 
 ## 构建命令
 
+使用 Python 3.11+ 在仓库根创建 `.venv`。Windows PowerShell 用 `.venv\Scripts\Activate.ps1` 激活；macOS / Linux 用 `source .venv/bin/activate`。
+
 ```bash
-python3.11 -m venv tmp/venv
-tmp/venv/bin/pip install -r source/requirements.txt
-tmp/venv/bin/python -m sphinx -b html -W --keep-going source tmp/docs
-python3 tools/build_site.py
-python3 tools/check_site.py
-python3 -m http.server 8000 --directory tmp/site
+python -m venv .venv
+# 激活 .venv 后：
+python -m pip install -r requirements-dev.txt
+python -m sphinx -b html -W --keep-going source tmp/docs
+python tools/build_site.py
+python tools/check_site.py
+python tools/build_locales.py
+python tools/check_locales.py
+python tools/check_ai.py
+python tools/serve_docs_preview.py --port 8886 --directory tmp/site
 ```
+
+预览仅绑定本机并支持媒体 Range。Python 构建和检查命令需使用同一环境，不依赖某次会话的临时 PYTHONPATH。浏览器回归额外需要 Playwright Core（`PLAYWRIGHT_MODULE` 指定其模块目录）及本机 Chrome / Edge（`CHROME_PATH`），这些开发工具不进入公开包。
 
 推送 `master` 后，GitHub Actions 构建 Sphinx 文档、校验接口和链接，将产品站与文档作为同一产物发布到 GitHub Pages。文档保留 Sphinx Book Theme、侧栏目录和本地搜索。无需 Read the Docs 后台，旧 readthedocs.io 地址不会由此更新。
 

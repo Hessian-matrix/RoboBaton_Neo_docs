@@ -28,10 +28,17 @@ for prefix, language in [('', 'en'), ('zh', 'zh-CN')]:
             preview = soup.select_one('article#neo-lab')
             assert preview and not preview.find('iframe'), 'Load the model only after activation'
             assert preview.select_one('.tour-launch[data-tour]'), page
-            for link in preview.select('a[href], img[src]'):
+            guide = directory / 'docs/ai-toolkit.html'
+            anchors = BeautifulSoup(guide.read_text(encoding='utf8'), 'html.parser')
+            for link in soup.select('main a[href], main img[src]'):
                 url = urlsplit(link.get('href') or link['src'])
-                target = (directory / url.path).resolve()
+                if url.scheme or url.netloc:
+                    continue
+                target = (directory / url.path).resolve() if url.path else page
                 assert target.is_file(), (page, target)
+                if url.fragment:
+                    assert target in (guide, page), (page, target)
+                    assert (anchors if target == guide else soup).find(id=url.fragment), (target, url.fragment)
                 if link.has_attr('data-tour'):
                     assert target == root / 'neo-lab/index.html' and parse_qs(url.query).get('lang') == [language], (page, url)
         for anchor in switch.select('a'):

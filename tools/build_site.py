@@ -2,6 +2,7 @@
 import json
 import shutil
 from pathlib import Path
+from package_ai import publish as publish_ai
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / 'tmp/site'
@@ -48,6 +49,7 @@ def main():
         shutil.rmtree(OUTPUT)
     OUTPUT.mkdir(parents=True)
     count = copy_assets(ROOT / 'site', OUTPUT)
+    publish_ai(OUTPUT)
     shutil.copytree(documentation, OUTPUT / 'docs',
                     ignore=shutil.ignore_patterns('.doctrees', '.buildinfo', '_sources', '*.map'))
     (OUTPUT / '.nojekyll').touch()
