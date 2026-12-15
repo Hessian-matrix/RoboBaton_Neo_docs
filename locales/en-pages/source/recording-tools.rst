@@ -3,7 +3,7 @@ Parse recorded data
 
 .. raw:: html
 
-   <p>See what you can build from a recording. <a href="../applications.html#neo-lab">Explore the lab in 3D →</a></p>
+   <p><a href="ai-toolkit.html#neo-data">Analyze a recording with Neo Data</a> · <a href="../applications.html#neo-lab">Explore the lab in 3D →</a></p>
 
 Download and run
 ----------------

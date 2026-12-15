@@ -31,7 +31,8 @@ fs.mkdirSync(output, {recursive: true});
                         active: [...sidebar.querySelectorAll('li.current > a, li.active > a')].map(link => link.getAttribute('href'))
                     };
                 });
-                assert.equal(metrics.captions, 5);
+                assert.equal(metrics.captions, 6);
+                assert(metrics.labels.includes('AI Toolkit'));
                 assert.equal(metrics.duplicateHome, 0);
                 assert.equal(new Set(metrics.offsets).size, 1);
                 assert(metrics.lineHeights.every(height => height <= 40));
@@ -55,7 +56,7 @@ fs.mkdirSync(output, {recursive: true});
             }
         }
         fs.writeFileSync(path.join(output, 'report.json'), JSON.stringify(report, null, 2));
-        console.log('PASS: navigation alignment, five groups, active page, native search; desktop/mobile, light/dark');
+        console.log('PASS: navigation alignment, six groups including AI Toolkit, active page, native search; desktop/mobile, light/dark');
     } finally {
         await browser.close();
     }

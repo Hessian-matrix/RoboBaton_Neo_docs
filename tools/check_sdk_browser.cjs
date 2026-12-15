@@ -60,7 +60,8 @@ const server = http.createServer((request, response) => {
                     results.push({name, width, theme, passed: true});
                 }
                 await page.goto(base + '/docs/');
-                assert.equal(await page.locator('.docs-chapter').count(), 5);
+                assert.equal(await page.locator('.docs-chapter').count(), 6);
+                assert(await page.locator('.chapter-links a[href="ai-toolkit.html"]').isVisible());
                 await page.locator('.chapter-links a[href="sdk.html"]').click();
                 await page.waitForURL('**/docs/sdk.html');
                 if (width === 1440 && theme === 'light') {
@@ -92,7 +93,7 @@ const server = http.createServer((request, response) => {
         assert.deepEqual(errors, []);
         assert(!fs.existsSync(path.join(site, 'docs/_sdk')));
         fs.writeFileSync(path.join(output, 'browser-report.json'), JSON.stringify({results, errors, search: 'STM32', deviceConnected: false}, null, 2));
-        console.log('PASS: 36 SDK document views at 1440/390/320px in light/dark, five-part navigation, source ZIP download SHA256, SDK entry and search');
+        console.log('PASS: 36 SDK document views at 1440/390/320px in light/dark, six-part navigation, source ZIP download SHA256, SDK entry and search');
     } finally {
         await browser.close();
         await new Promise(resolve => server.close(resolve));

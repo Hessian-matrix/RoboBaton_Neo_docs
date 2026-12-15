@@ -3,7 +3,7 @@
 
 .. raw:: html
 
-   <p>想看看录制数据能做什么？<a href="../applications.html#neo-lab">体验实验室三维漫游 →</a></p>
+   <p><a href="ai-toolkit.html#neo-data">用 Neo Data 分析录制包</a> · <a href="../applications.html#neo-lab">体验实验室三维漫游 →</a></p>
 
 下载与运行
 ----------
