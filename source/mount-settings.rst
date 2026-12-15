@@ -1,6 +1,8 @@
 安装补偿页面
 ========================
 
+只调整安装位置时，原有安装角度会保留。俯仰角接近 ±90° 时，可在三维预览中核对姿态，再保存安装补偿。
+
 .. figure:: _static/manual/page-mountTab-annotated.png
    :alt: 安装参数、三维预览与保存配置
    :target: _static/manual/page-mountTab-annotated.png

@@ -4,18 +4,21 @@
 固件下载
 --------
 
-当前最新版本为 V2.2.1（2026-12-11）。
+当前最新版本为 V2.2.4（2026-12-15）。
 
 * `下载最新固件 <https://hessian-matrix.github.io/RoboBaton_Neo_docs/firmware/latest/RoboBaton-Neo.viofw>`_
 * `下载 SHA256 校验文件 <https://hessian-matrix.github.io/RoboBaton_Neo_docs/firmware/latest/RoboBaton-Neo.viofw.sha256>`_
-* `V2.2.1 版本详情 <https://github.com/Hessian-matrix/RoboBaton_Neo_docs/releases/tag/v2.2.1>`_ · `全部历史版本 <https://github.com/Hessian-matrix/RoboBaton_Neo_docs/releases>`_
+* `V2.2.4 版本详情 <https://github.com/Hessian-matrix/RoboBaton_Neo_docs/releases/tag/v2.2.4>`_ · `全部历史版本 <https://github.com/Hessian-matrix/RoboBaton_Neo_docs/releases>`_
 
 最新固件及校验文件使用固定链接，后续版本发布后无需更换网址。需要指定版本时，从历史版本页面下载。
 
-V2.2.1
+V2.2.4
 --------
 
-* 提高了 VIO 精度和鲁棒性。
+* 固件更新前，网页会列出阻止更新的任务，如 VIO、录制、数据订阅和文件下载，并提示如何处理。
+* 修复俯仰角接近 ±90° 时保存安装补偿出现的角度跳变，调整安装位置时保留原有角度。
+* 优化实时姿态显示和三维安装预览，减少角度跳变。
+* 优化 VIO 算法，提高急转、冲击及反弹场景下的定位精度和鲁棒性。
 
 旧版网页若没有检查新版本的入口，请手动下载并上传更新包。下方截图和视频为较早版本演示，按钮名称与布局以当前设备为准。
 
