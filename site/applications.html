@@ -9,8 +9,8 @@
   <link rel="stylesheet" href="style.css?v=cf93a335847d">
   <link rel="stylesheet" href="mason-theme.css?v=7f14b3751281">
   <link rel="stylesheet" href="applications.css?v=b0999b2335ca">
-  <link rel="stylesheet" href="showcase.css?v=f4742c43be06">
-  <script defer src="showcase.js?v=8fb923a284e4"></script>
+  <link rel="stylesheet" href="showcase.css?v=54f9d1046f8a">
+  <script defer src="showcase.js?v=c0f07028e525"></script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -33,6 +33,13 @@
           </a>
           <a class="tour-link" href="neo-lab/index.html?lang=zh-CN" target="_blank" rel="noopener">在新窗口打开 <span aria-hidden="true">↗</span></a>
         </div>
+        <div class="tour-ai">
+          <div class="tour-ai-copy">
+            <strong>想用自己的录制包重建场景？</strong>
+            <span>Neo Spatial · 三维重建与展示</span>
+          </div>
+          <a class="tour-ai-link" href="#ai-toolkit">查看 AI Toolkit <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
       <figure class="tour-figure">
         <img src="neo-lab/cover.webp?v=bdf9a03a8de0" width="1600" height="1263" alt="实验室剖面图，展示工位、打印区和移动机器人试验场" fetchpriority="high">
@@ -48,18 +55,108 @@
         <button class="tour-close" type="button"><span aria-hidden="true">×</span> 返回概览</button>
       </div>
     </div>
-    <section class="skill-row" aria-labelledby="lab-skill">
+    <section class="skill-row spatial-bridge" aria-labelledby="lab-skill">
       <svg class="skill-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="m16 3 13 7-13 7L3 10zM3 16l13 7 13-7M3 22l13 7 13-7"/></svg>
       <div class="skill-description">
-        <h2 id="lab-skill">三维重建 Skill <span class="skill-status">即将推出</span></h2>
-        <p>用自己的录制数据，在电脑上重建可漫游的三维场景。</p>
+        <h2 id="lab-skill">从三维漫游到 Neo Spatial <span class="skill-status">本地技能</span></h2>
+        <p>从实拍画面到可编辑模型，了解如何检查视角覆盖、校正镜头并核对重建结果。</p>
       </div>
       <div class="skill-guides">
         <a href="docs/recording.html">录制指南 <span aria-hidden="true">→</span></a>
         <a href="docs/recording-tools.html">解析录制数据 <span aria-hidden="true">→</span></a>
+        <a class="spatial-link" href="docs/ai-toolkit.html#neo-spatial">Neo Spatial <span aria-hidden="true">→</span></a>
       </div>
     </section>
   </article>
+  <section class="ai-toolkit" id="ai-toolkit" aria-labelledby="ai-toolkit-title">
+    <header class="ai-toolkit-head">
+      <div>
+        <p class="ai-kicker"><span>02</span>RoboBaton Neo AI Toolkit <span class="ai-version">0.1.4</span></p>
+        <h2 id="ai-toolkit-title">让智能体用好设备</h2>
+      </div>
+      <p class="ai-intro">三个技能，按需调用。</p>
+    </header>
+    <div class="ai-skills">
+      <article class="ai-skill">
+        <div class="ai-skill-top">
+          <span>01</span>
+          <svg class="ai-skill-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3.5" width="18" height="25" rx="4"/><path d="M13 8h6M12.5 24.5h7"/><circle cx="16" cy="20" r="2.4"/></svg>
+        </div>
+        <p class="ai-skill-label">设备开发</p>
+        <h3>Neo Device</h3>
+        <p>连接设备、读取样本、编写接入程序。</p>
+        <a class="ai-skill-link" href="docs/ai-toolkit.html#neo-device">设备指南 <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="ai-skill">
+        <div class="ai-skill-top">
+          <span>02</span>
+          <svg class="ai-skill-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="16" cy="7" rx="10" ry="4"/><path d="M6 7v9c0 2.2 4.5 4 10 4s10-1.8 10-4V7M6 16v9c0 2.2 4.5 4 10 4s10-1.8 10-4v-9"/></svg>
+        </div>
+        <p class="ai-skill-label">数据解析</p>
+        <h3>Neo Data</h3>
+        <p>解析录制包，检查图像与轨迹。</p>
+        <a class="ai-skill-link" href="docs/ai-toolkit.html#neo-data">数据指南 <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="ai-skill">
+        <div class="ai-skill-top">
+          <span>03</span>
+          <svg class="ai-skill-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 12 6.5v13L16 29 4 22.5v-13zM4 9.5l12 6.5 12-6.5M16 16v13"/></svg>
+        </div>
+        <p class="ai-skill-label">三维创作</p>
+        <h3>Neo Spatial</h3>
+        <p>写实重建与可编辑建模。</p>
+        <a class="ai-skill-link" href="docs/ai-toolkit.html#neo-spatial">空间指南 <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+    <div class="ai-mcp">
+      <div class="ai-mcp-copy">
+        <p class="ai-mcp-label">可选</p>
+        <h3>本地 MCP</h3>
+        <p>本地工具调用，默认关闭。</p>
+      </div>
+      <a class="ai-mcp-link" href="docs/ai-toolkit.html#neo-mcp">查看 MCP <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="ai-install" id="ai-install">
+      <section class="ai-download" aria-labelledby="ai-download-title">
+        <p class="ai-label">本机安装包 · 0.1.4</p>
+        <h3 id="ai-download-title">开始使用</h3>
+        <p>Python 3.11+ · Claude Code / Codex / OMP</p>
+        <div class="ai-download-actions">
+          <a class="ai-download-button" href="ai/latest/robobaton-neo-ai.zip" download>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19.5h16"/></svg>
+            下载 AI Toolkit <span>0.1.4</span>
+          </a>
+          <a class="ai-sha" href="ai/latest/robobaton-neo-ai.zip.sha256">SHA-256 校验文件</a>
+          <a class="ai-sha" href="ai/latest.json">版本清单</a>
+        </div>
+        <div class="ai-guide-links">
+          <a class="ai-guide-main" href="docs/ai-toolkit.html">完整使用指南 <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+      <details class="ai-prompt">
+        <summary id="ai-prompt-title">安装提示词</summary>
+        <div class="ai-prompt-body">
+          <div class="ai-prompt-head">
+            <p>复制后交给智能体</p>
+            <button class="ai-copy" type="button" data-copy-target="ai-prompt-text" data-copied="提示词已复制。" data-manual="浏览器未允许自动复制，已选中提示词，请按 Ctrl+C 手动复制。" data-empty="提示词为空，请刷新页面重试。">复制提示词</button>
+          </div>
+        <pre class="ai-prompt-text" id="ai-prompt-text" tabindex="0"><code>请安装 RoboBaton Neo AI Toolkit 0.1.4
+先核对下载包的 SHA-256 校验值，不匹配则停止。完整解压到固定目录，阅读 README.md
+识别当前宿主，用实际名称替换 &lt;host&gt; (claude / codex / omp).
+python install.py --host &lt;host&gt; --check
+python install.py --host &lt;host&gt; --dry-run
+路径无冲突后运行 python install.py --host &lt;host&gt;
+再次检查安装结果，说明手动调用方式，例如 Claude /neo-data, Codex $neo-data, OMP /skill:neo-data
+不要连接设备、上传数据、安装重型依赖或启用 MCP.</code></pre>
+          <p class="ai-prompt-status" role="status" aria-live="polite"></p>
+        </div>
+      </details>
+    </div>
+    <div class="ai-source">
+      <a href="docs/ai-toolkit.html">隐私与权限</a>
+      <a href="https://github.com/Hessian-matrix/RoboBaton_Neo_docs">源码 <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
 </main>
 </body>
 </html>

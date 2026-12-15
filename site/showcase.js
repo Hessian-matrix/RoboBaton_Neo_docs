@@ -47,3 +47,35 @@ for (const application of document.querySelectorAll('[data-application]')) {
     preview.scrollIntoView({block: 'nearest'});
   });
 }
+
+
+// Copy the install prompt from the page. The prompt stays selectable, so a
+// blocked clipboard on file:// still has a manual fallback.
+for (const button of document.querySelectorAll('[data-copy-target]')) {
+  const target = document.getElementById(button.dataset.copyTarget);
+  if (!target) continue;
+  const status = button.closest('.ai-prompt')?.querySelector('.ai-prompt-status');
+  const announce = message => { if (status) status.textContent = message; };
+  button.addEventListener('click', async () => {
+    const text = target.textContent.trim();
+    announce('');
+    if (!text) {
+      announce(button.dataset.empty || '');
+      return;
+    }
+    if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        announce(button.dataset.copied || '');
+        return;
+      } catch (_) {}
+    }
+    const selection = window.getSelection();
+    const range = document.createRange();
+    range.selectNodeContents(target);
+    selection.removeAllRanges();
+    selection.addRange(range);
+    target.focus({preventScroll: true});
+    announce(button.dataset.manual || '');
+  });
+}
