@@ -1,0 +1,5 @@
+interface:
+  display_name: "Neo Device"
+  short_description: "Read Neo status, sample sensors and develop integrations"
+policy:
+  allow_implicit_invocation: false

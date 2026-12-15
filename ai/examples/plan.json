@@ -1,0 +1,11 @@
+{
+  "units": "m",
+  "palette": {"floor":"#d5b892", "top":"#f2ead5", "steel":"#17483c", "clay":"#c67a57"},
+  "objects": [
+    {"name":"Floor", "center":[0,0,-0.04], "size":[3.4,2.5,0.08], "material":"floor", "evidence":"synthetic example"},
+    {"name":"Top", "center":[0,0,0.73], "size":[1.6,0.75,0.05], "material":"top", "evidence":"synthetic example"},
+    {"name":"Left", "center":[-0.72,0,0.3525], "size":[0.045,0.66,0.705], "material":"steel", "evidence":"synthetic example"},
+    {"name":"Right", "center":[0.72,0,0.3525], "size":[0.045,0.66,0.705], "material":"steel", "evidence":"synthetic example"},
+    {"name":"Vase", "shape":"cylinder", "center":[0.52,0.04,0.855], "size":[0.16,0.16,0.2], "material":"clay", "evidence":"synthetic example"}
+  ]
+}

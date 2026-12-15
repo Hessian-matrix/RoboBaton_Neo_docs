@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' data:; style-src 'unsafe-inline'; connect-src blob: data:; img-src data: blob:; base-uri 'none'">
+<title>RoboBaton Neo · 3D</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 40%,#3a5e53,#0a2323 85%);color:#f7fff8;font:15px system-ui}canvas{width:100%;height:100dvh;display:block;touch-action:none}header,nav,#status{position:fixed;left:20px;right:20px;display:flex;align-items:center;gap:10px}header{top:20px;justify-content:space-between;pointer-events:none}b{font-size:19px}em{font-style:normal;color:#abf1cc}nav{bottom:18px;justify-content:center;flex-wrap:wrap}button{min-width:44px;min-height:44px;border:1px solid #c2e9d44d;border-radius:12px;background:#0c2424dd;color:inherit;font:inherit;padding:0 12px;cursor:pointer}button:hover,button[aria-pressed=true]{background:#abf1cc;color:#122923}#status{justify-content:center;top:44%;text-align:center}#status:empty{display:none}small{max-width:48vw;text-align:right}@media(max-width:400px){nav{gap:4px;left:6px;right:6px}button{font-size:13px;padding:0 9px}b{font-size:16px}}
+</style>
+<!-- THREE_LICENSE -->
+<script type="importmap">IMPORT_MAP</script>
+</head><body>
+<canvas aria-label="3D"></canvas>
+<header><b>RoboBaton <em>Neo</em></b><small></small></header>
+<div id="status" role="status">Loading 3D…</div>
+<nav><button id="in">+</button><button id="out">−</button><button id="reset"></button><button id="rotate" aria-pressed="false"></button><button id="full"></button></nav>
+<script id="model" type="application/octet-stream">MODEL_BYTES</script>
+<script type="module">
+const $=id=>document.getElementById(id),zh=/^zh/i.test(navigator.language),t=(a,b)=>zh?a:b;
+document.documentElement.lang=zh?'zh-CN':'en';
+document.querySelector('small').textContent=t('拖动旋转 · 双指缩放','Drag to orbit · Pinch to zoom');
+for(const [id,a,b] of [['reset','复位','Reset'],['rotate','自动旋转','Spin'],['full','全屏','Full screen']])$(id).textContent=t(a,b);
+$('in').ariaLabel=t('放大','Zoom in');$('out').ariaLabel=t('缩小','Zoom out');$('full').hidden=!document.fullscreenEnabled;
+try{
+ const T=await import('three.module.js'), {GLTFLoader}=await import('GLTFLoader.js');
+ const canvas=document.querySelector('canvas'),renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true});
+ const scene=new T.Scene(),camera=new T.PerspectiveCamera(45,1,.01,1000);
+ const data=$('model'),binary=atob(data.textContent);data.remove();const bytes=new Uint8Array(binary.length);
+ for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+ const gltf=await new GLTFLoader().parseAsync(bytes.buffer,'');scene.add(gltf.scene);
+ const bounds=new T.Box3().setFromObject(gltf.scene);if(bounds.isEmpty())throw Error('Empty scene');
+ const center=bounds.getCenter(new T.Vector3()),radius=bounds.getSize(new T.Vector3()).length()/2;
+ scene.add(new T.HemisphereLight(0xffffff,0xb8c9c2,1.8));
+ const key=new T.DirectionalLight(0xfff4e7,2.1);key.position.set(3,6,4);scene.add(key);
+ let yaw=.65,tilt=.38,scale=1,spinning=false,last=0,raf;
+ function draw(){
+   const dist=radius*scale/Math.sin(Math.min(camera.getEffectiveFOV()*Math.PI/360,Math.atan(camera.aspect*Math.tan(Math.PI/8))));
+   camera.near=radius*.0005;camera.far=dist+radius*3;camera.updateProjectionMatrix();
+   camera.position.setFromSphericalCoords(dist,Math.PI/2-tilt,yaw).add(center);camera.lookAt(center);renderer.render(scene,camera);
+ }
+ function resize(){renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;draw()}
+ function spin(now){if(last)yaw+=Math.min(now-last,60)*.00034;last=now;draw();raf=requestAnimationFrame(spin)}
+ function start(value){spinning=value;$('rotate').setAttribute('aria-pressed',String(value));cancelAnimationFrame(raf);last=0;if(value)raf=requestAnimationFrame(spin)}
+ function zoom(factor){scale=T.MathUtils.clamp(scale*factor,.04,8);draw()}
+ $('rotate').onclick=()=>start(!spinning);$('reset').onclick=()=>{start(false);yaw=.65;tilt=.38;scale=1;draw()};
+ $('in').onclick=()=>zoom(.82);$('out').onclick=()=>zoom(1/.82);$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+ const pointers=new Map();const gap=()=>{const [a,b]=pointers.values();return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)};
+ canvas.onpointerdown=e=>{start(false);canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,e)};
+ canvas.onlostpointercapture=e=>pointers.delete(e.pointerId);
+ canvas.onpointermove=e=>{const before=pointers.get(e.pointerId);if(!before)return;
+   const distance=pointers.size===2?gap():0;pointers.set(e.pointerId,e);
+   if(pointers.size===2){if(distance&&gap())zoom(distance/gap());return}
+   yaw-=(e.clientX-before.clientX)*.007;tilt=T.MathUtils.clamp(tilt+(e.clientY-before.clientY)*.007,-1.54,1.54);draw()};
+ canvas.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(e.deltaY*.001))},{passive:false});
+ window.onresize=resize;resize();$('status').textContent='';
+}catch(error){$('status').textContent=t('无法打开模型，请确认浏览器支持 WebGL 2 并检查 GLB。','Check WebGL 2 support and the GLB file.');console.error(error)}
+</script></body></html>

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Neo Data"
+  short_description: "Inspect, preview and export local Neo recordings"
+policy:
+  allow_implicit_invocation: false

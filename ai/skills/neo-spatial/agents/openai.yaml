@@ -1,0 +1,5 @@
+interface:
+  display_name: "Neo Spatial"
+  short_description: "Choose and validate a spatial reconstruction from Neo data"
+policy:
+  allow_implicit_invocation: false
