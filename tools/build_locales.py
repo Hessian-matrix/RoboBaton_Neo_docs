@@ -92,6 +92,9 @@ def add_switch(path,locale):
         for attr in ('href', 'src'):
             for node in soup.select(f'[{attr}^="{SHARED}/"]'):
                 node[attr] = '../' + node[attr]
+        for link in soup.select('link[rel=preload][href]'):
+            if link['href'].partition('?')[0] in SHARED_CAD:
+                link['href'] = '../' + link['href']
         for script in soup.select('script[src]'):
             if script['src'].partition('?')[0] in SHARED_CAD:
                 script['src'] = '../' + script['src']

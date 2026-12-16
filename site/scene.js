@@ -5,7 +5,43 @@
 const $=id=>document.getElementById(id), canvas=$('scene');
 let ctx=canvas.getContext('2d');
 const productCanvas=$('product-model'),productCtx=productCanvas.getContext('2d');
-let productAngle=-.55,productElevation=.6,productDrag=null;
+const homeAngle=.49,homeElevation=.285;
+let productAngle=homeAngle,productElevation=homeElevation,productDrag=null;
+const device=$('product-view');
+const swatches=[...device.querySelectorAll('[data-finish]')];
+let finish=swatches.find(button=>button.getAttribute('aria-pressed')==='true');
+const plates=new Map();
+const assetBase=document.querySelector('link[rel=preload][as=image]').href;
+const measurements=$('show-dimensions');
+function plate(){
+ const key=variant==='case' ? finish.dataset.finish : 'bare';
+ if(!plates.has(key)){
+  const image=new Image();
+  image.onload=drawProduct;
+  const url=key==='bare' ? device.dataset.board : finish.dataset.poster;
+  image.src=new URL(url,assetBase).href;
+  plates.set(key,image);
+ }
+ return plates.get(key);
+}
+function selectFinish(button){
+ finish=button;
+ for(const item of swatches)item.setAttribute('aria-pressed',String(item===button));
+ $('finish-name').textContent=button.title;
+ window.dispatchEvent(new CustomEvent('neo-finish',{detail:button.dataset.tint}));
+ drawProduct();
+}
+for(const item of swatches)item.onclick=()=>selectFinish(item);
+$('home-view').onclick=()=>{
+ productAngle=homeAngle;productElevation=homeElevation;
+ drawProduct();
+};
+measurements.onclick=()=>{
+ measurements.setAttribute('aria-pressed',String(measurements.getAttribute('aria-pressed')!=='true'));
+ drawProduct();
+};
+window.addEventListener('neo-redraw',drawProduct);
+
 const vision=document.createElement('canvas');vision.width=256;vision.height=160;
 const vc=vision.getContext('2d'),imu=$('imu'),ic=imu.getContext('2d');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -93,12 +129,30 @@ function fieldOfView(cameraProject){
 function drawMain(s,t,productOnly=false){
  ctx.clearRect(0,0,width,height);const stage=productOnly?0:2;
  if(stage<2){
-  // Product close-up, same board and lens proportions as the product UI.
-  const scale=Math.min(width/80,height/66),yaw=angle+1.65+Math.sin(t*.3)*.05;
-  const proj=v=>{const x=v[0],y=v[1]-9,z=v[2]+4;const u=x*Math.cos(yaw)-y*Math.sin(yaw),d=x*Math.sin(yaw)+y*Math.cos(yaw);return [width*.51+u*scale,height*.48+(d*Math.sin(elevation)-z*Math.cos(elevation))*scale,d*Math.cos(elevation)+z*Math.sin(elevation)]};
-  ctx.beginPath();ctx.ellipse(width*.53,height*.77,width*.23,14,0,0,TAU);ctx.fillStyle='#3e7d620b';ctx.fill();
-  model(proj);
-  drawProductDimensions(ctx,proj,width,height,variant);
+  const annotated=measurements.getAttribute('aria-pressed')==='true';
+  const home=angle===homeAngle && elevation===homeElevation;
+  const bare=variant==='bare';
+  const baseSize=bare ? 49 : 54;
+  const cy=height*.49, cx=width*.5;
+  const depthCenter=bare ? -6.3 : -8.6;
+  // Fit pitch as well as yaw. Keep the hero large without cropping the underside.
+  const ca=Math.cos(angle),sa=Math.sin(angle),ce=Math.cos(elevation),se=Math.sin(elevation);
+  const projectedDepth=(bare?41:45)*Math.abs(sa)+(bare?18.1:20.6)*Math.abs(ca);
+  const verticalSpan=(bare?20:26)*ce+projectedDepth*Math.abs(se);
+  const scale=Math.min(width/baseSize,height/Math.max(bare?34:39,verticalSpan+3))*(annotated ? .73 : 1);
+  const proj=v=>{
+   const x=v[0], y=v[1]-9, z=v[2]-depthCenter;
+   const u=y*ca-z*sa, depth=y*sa+z*ca;
+   return [cx+u*scale,cy+(x*ce+depth*se)*scale,depth*ce-x*se];
+  };
+  const image=home && plate();
+  if(image && image.naturalWidth && image.complete){
+   const w=61*scale, h=w*image.naturalHeight/image.naturalWidth;
+   ctx.drawImage(image,cx-w/2,cy-h/2,w,h);
+  }else{
+   model(proj);
+  }
+  if(annotated)drawProductDimensions(ctx,proj,width,height,variant);
  }else{
   for(let n=-3;n<=3;n++){stroke([[n,-.7,-3],[n,-.7,3]],'#d9e7de',.7);stroke([[-3,-.7,n],[3,-.7,n]],'#d9e7de',.7)}
   stroke(route,'#bdd5c5',1,[3,5]);
@@ -145,15 +199,21 @@ $('reset').onclick=()=>{progress=0;angle=-.55;elevation=.6;sync();draw()};
 document.querySelectorAll('[data-variant]').forEach(button=>button.onclick=()=>{
  variant=button.dataset.variant;
  document.querySelectorAll('[data-variant]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
- $('variant-size').innerHTML=variant==='case'?'43.8 × 23.8 × 21.6 <small>mm</small>':'40 × 20 × 19.5 <small>mm</small>';
- $('variant-weight').innerHTML=variant==='case'?'13.86 <small>g · 带壳</small>':'8.69 <small>g · 裸机</small>';
- for(const id of ["variant-size","variant-weight"]){const a=document.createElement("a");a.className="footnote-ref";a.href="#spec-notes";a.setAttribute("aria-label","查看规格说明");a.textContent="*";$(id).append(a)} sync();draw();drawProduct();
+ const closed=variant==='case';
+ $('variant-size').textContent=closed?'43.8 × 23.8 × 21.6':'40 × 20 × 19.5';
+ $('variant-weight').textContent=closed?'13.86':'8.69';
+ $('weight-label').textContent=closed?'带壳重量':'裸机重量';
+ $('size-label').textContent=closed?'带壳尺寸，含镜头':'裸机尺寸，含镜头';
+ productCanvas.setAttribute('aria-label',button.dataset.description);
+ $('finish-picker').hidden=!closed;
+ sync();draw();drawProduct();
+
 });
 $('explore-motion').addEventListener('click',()=>{playing=!reduced.matches;sync();draw()});
 productCanvas.onpointerdown=e=>{productDrag=[e.clientX,e.clientY];productCanvas.setPointerCapture(e.pointerId);productCanvas.classList.add('dragging')};
-productCanvas.onpointermove=e=>{if(!productDrag)return;productAngle+=(e.clientX-productDrag[0])*.01;productElevation=Math.max(-1.5,Math.min(1.5,productElevation+(e.clientY-productDrag[1])*.006));productDrag=[e.clientX,e.clientY];drawProduct()};
+productCanvas.onpointermove=e=>{if(!productDrag)return;productAngle-=(e.clientX-productDrag[0])*.01;productElevation=Math.max(-1.5,Math.min(1.5,productElevation+(e.clientY-productDrag[1])*.006));productDrag=[e.clientX,e.clientY];drawProduct()};
 productCanvas.onpointerup=productCanvas.onpointercancel=()=>{productDrag=null;productCanvas.classList.remove('dragging')};
-productCanvas.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();productAngle+=e.key==='ArrowLeft'?-.12:e.key==='ArrowRight'?.12:0;productElevation=Math.max(-1.5,Math.min(1.5,productElevation+(e.key==='ArrowUp'?.08:e.key==='ArrowDown'?-.08:0)));drawProduct()};
+productCanvas.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();productAngle+=e.key==='ArrowLeft'?.12:e.key==='ArrowRight'?-.12:0;productElevation=Math.max(-1.5,Math.min(1.5,productElevation+(e.key==='ArrowUp'?.08:e.key==='ArrowDown'?-.08:0)));drawProduct()};
 
 canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);canvas.classList.add('dragging')};
 canvas.onpointermove=e=>{if(!drag)return;angle+=(e.clientX-drag[0])*.01;elevation=Math.max(.2,Math.min(1.2,elevation+(e.clientY-drag[1])*.006));drag=[e.clientX,e.clientY];draw()};

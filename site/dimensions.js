@@ -19,8 +19,14 @@ function drawProductDimensions(ctx,project,width,height,variant){
  // V2 CAD envelope height differs from the nominal product specification.
  // Do not present the nominal height as a measured dimension of this CAD mesh.
  if(isCase)dimension([half,startY,bottom],[half,startY,4.2],[7,-5,0],'21.6 mm');
- const a=project([-7,0,4.2]),b=project([7,0,4.2]);
- ctx.save();ctx.strokeStyle='#b4916d';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.lineTo(b[0]+19,b[1]-32);ctx.stroke();
- ctx.fillStyle='#987450';ctx.font=(width<340?'9':'11')+'px Segoe UI, sans-serif';ctx.fillText('Ø 14 mm',Math.max(5,Math.min(width-65,b[0]+10)),Math.max(12,b[1]-39));ctx.restore();
+ const lens=project([0,0,4.2]);
+ const right=lens[0]<width*.5;
+ const x=right?Math.max(32,lens[0]-width*.13):Math.min(width-32,lens[0]+width*.13);
+ const y=lens[1]>height*.65?height-17:18;
+ ctx.save();ctx.lineWidth=.9;ctx.strokeStyle='#99794e';
+ ctx.beginPath();ctx.moveTo(x,y+(y===18?9:-9));ctx.lineTo(lens[0],lens[1]);ctx.stroke();
+ ctx.fillStyle='#f5c574';ctx.beginPath();ctx.arc(lens[0],lens[1],2.2,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#745532';ctx.font=(width<340?'10':'12')+'px Segoe UI, sans-serif';
+ ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('Ø 14 mm',x,y);ctx.restore();
  document.getElementById('product-model').setAttribute('aria-label',isCase?'带壳设备：长43.8、宽23.8、含镜头总高21.6、镜头外径14毫米，可拖动旋转':'裸机：长40、宽20、含镜头总高19.5、镜头外径14毫米，可拖动旋转');
 }

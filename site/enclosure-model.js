@@ -1,4 +1,5 @@
 import * as T from './three.module.js';
+import {GLTFLoader} from './GLTFLoader.js';
 const TAU=Math.PI*2;let faces=[];
 function face(points,color){faces.push({points,color})}
 function box(c,s,color){const v=Array.from({length:8},(_,i)=>[c[0]+(i&1?.5:-.5)*s[0],c[1]+(i&2?.5:-.5)*s[1],c[2]+(i&4?.5:-.5)*s[2]]);[[0,1,3,2],[4,6,7,5],[0,4,5,1],[2,3,7,6],[0,2,6,4],[1,5,7,3]].forEach(f=>face(f.map(i=>v[i]),color));}
@@ -41,4 +42,109 @@ export function createEnclosure(){
 export function lightProduct(scene){
  scene.add(new T.AmbientLight(0xffffff,.6));scene.add(new T.HemisphereLight(0xf5faff,0x78867c,1.65));
  for(const [color,power,x,y,z] of [[0xfff8ef,.95,-35,-30,65],[0xe6eef5,.45,40,25,25],[0xffffff,.3,0,45,-15]]){const l=new T.DirectionalLight(color,power);l.position.set(x,y,z);scene.add(l);}
+}
+
+// One cached asset for all three viewers. Each instance owns its materials so
+// the TF cutaway never changes the opacity of the product on the first screen.
+let detailedAsset;
+const finishFactors = {trim:1, matte:.86, slats:.93, recess:.57};
+const surface = new EventTarget();
+let tint = '#f1eae1';
+
+export function setFinish(color){
+ tint=color;
+ surface.dispatchEvent(new Event('change'));
+}
+
+export function glassMaterial(map){
+ return new T.MeshBasicMaterial({map, toneMapped:false,side:T.DoubleSide});
+}
+
+let glass;
+export function loadGlass(){
+ glass ??= new T.TextureLoader().loadAsync(new URL('./neo-glass.webp?v=a312d26f0d1d',import.meta.url).href).then(map=>{
+  map.colorSpace=T.SRGBColorSpace;
+  return map;
+ });
+ return glass;
+}
+
+async function fetchHousing(){
+ const [asset,glass]=await Promise.all([
+  new GLTFLoader().loadAsync(new URL('./neo-shell.glb?v=e0913f18335e',import.meta.url).href),loadGlass()
+ ]);
+ const body=asset.scene;
+ body.rotation.x=Math.PI/2;
+ body.scale.setScalar(1000);
+ body.traverse(node=>{
+  if(!node.isMesh)return;
+  const role=node.name;
+  if(role==='optic'){
+   const pos=node.geometry.attributes.position;
+   const uv=[];
+   for(let i=0;i<pos.count;i++)uv.push(.5-pos.getZ(i)/.01201,.5-pos.getX(i)/.01201);
+   node.geometry.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+   node.material=glassMaterial(glass);
+  }else{
+   const paint=Object.hasOwn(finishFactors,role);
+   const material=new T.MeshStandardMaterial({color:node.material.color,side:T.DoubleSide,
+    roughness:paint ? .53 : .39, metalness:paint ? 0 : .25, toneMapped:false});
+   if(paint){
+    // Shadow under the lens barrel, machined ribs and the front inlay.
+    const p=node.geometry.attributes.position, values=[];
+    for(let i=0;i<p.count;i++){
+     const x=p.getX(i)*1000, y=-p.getZ(i)*1000, z=p.getY(i)*1000;
+     const gap=Math.max(0,Math.hypot(x,y)-6.55);
+     let ao=1-.56*Math.exp(-gap*.74)*T.MathUtils.smoothstep(z,-5,-3.3);
+     if(role==='slats')ao*=.61+.39*T.MathUtils.smoothstep(z,-3.81,-3.39);
+     if(role==='trim' && z < -5.2)ao*=.91;
+     values.push(ao,ao,ao);
+    }
+    node.geometry.setAttribute('color',new T.Float32BufferAttribute(values,3));
+    material.vertexColors=true;
+   }
+   node.material=material;
+  }
+ });
+ return body;
+}
+
+export function attachHousing(parent,draw){
+ const preview=createEnclosure();
+ parent.add(preview);
+ let body,cutaway=false;
+ function repaint(){
+  if(!body)return;
+  for(const node of body.children){
+   const factor=finishFactors[node.name];
+   if(factor)node.material.color.set(tint).multiplyScalar(factor*1.28);
+  }
+  draw();
+ }
+ function reveal(enabled){
+  cutaway=enabled;
+  const targets=body ? body.children : [preview];
+  for(const node of targets){
+   const translucent=enabled && !['optic','rim','edge'].includes(node.name);
+   const m=node.material;
+   m.transparent=translucent;
+   m.opacity=translucent ? .22 : 1;
+   m.depthWrite=!translucent;
+   m.needsUpdate=true;
+  }
+ }
+ detailedAsset ??= fetchHousing();
+ detailedAsset.then(template=>{
+  body=template.clone();
+  for(const node of body.children)node.material=node.material.clone();
+  parent.remove(preview);
+  preview.geometry.dispose();
+  preview.material.dispose();
+  parent.add(body);
+  parent.userData.detailed=true;
+  surface.addEventListener('change',repaint);
+  reveal(cutaway);
+  repaint();
+ }).catch(error=>{parent.userData.detailError=error.message;});
+ return reveal;
 }

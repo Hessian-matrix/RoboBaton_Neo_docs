@@ -1,24 +1,52 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="RoboBaton Neo 视觉惯性定位，让机器人感知每一步。"><title>RoboBaton Neo · 感知每一步</title><link rel="stylesheet" href="style.css?v=cf93a335847d"><link rel="stylesheet" href="mason-theme.css?v=7f14b3751281"><link rel="stylesheet" href="demo.css?v=8d9fa9b5a5bc"><link rel="stylesheet" href="landing.css?v=cac56997be57"><link rel="stylesheet" href="performance.css?v=18b378206b21"><link rel="stylesheet" href="interfaces.css?v=8cecef2e4c4a"><script defer src="dimensions.js?v=8bc29ce0dd90"></script><script type="module" src="product-cad.js?v=82bd49acc353"></script><script defer src="model-depth.js?v=76f415e4f2d3"></script><script defer src="scene.js?v=efd7be165256"></script><script defer src="app.js?v=a09cc959e290"></script><script type="module" src="port-scene.js?v=d37422040ab3"></script><link rel="stylesheet" href="applications.css?v=b0999b2335ca"><script defer src="applications.js?v=468efd69dc38"></script></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="RoboBaton Neo 视觉惯性定位，让机器人感知每一步。"><title>RoboBaton Neo · 感知每一步</title><link rel="stylesheet" href="style.css?v=cf93a335847d"><link rel="stylesheet" href="mason-theme.css?v=7f14b3751281"><link rel="stylesheet" href="demo.css?v=8d9fa9b5a5bc"><link rel="stylesheet" href="landing.css?v=ae38c1176818"><link rel="stylesheet" href="performance.css?v=18b378206b21"><link rel="stylesheet" href="interfaces.css?v=8cecef2e4c4a"><link rel="preload" as="image" href="neo-ivory.webp?v=aa5ba0808263"><script defer src="dimensions.js?v=255b69e16b91"></script><script type="module" src="product-cad.js?v=4c8736142ce6"></script><script defer src="model-depth.js?v=76f415e4f2d3"></script><script defer src="scene.js?v=b1d6b2e1343c"></script><script defer src="app.js?v=a09cc959e290"></script><script type="module" src="port-scene.js?v=201c42d1544b"></script><link rel="stylesheet" href="applications.css?v=b0999b2335ca"><script defer src="applications.js?v=468efd69dc38"></script></head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <header class="nav"><a class="brand" href="index.html" aria-label="RoboBaton Neo 首页"><svg class="neo-mark" width="32" height="32" viewBox="18 26 60 60" fill="none" aria-hidden="true" focusable="false"><path d="M62 31.751 A28 28 0 1 0 72.249 42" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M38 66.5 V45.5 L58 66.5 V45.5" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="67.799" cy="36.201" r="3.2" fill="currentColor"/></svg>RoboBaton <b>Neo</b></a><nav aria-label="主导航"><a href="index.html" aria-current="page">产品介绍</a><a href="quick-start.html">快速开始</a><a href="docs/">文档</a><a href="applications.html">应用</a></nav><span class="edition"><i></i> 视觉惯性定位</span></header>
 <main id="main">
 <section class="hero">
- <svg class="hero-network" viewBox="0 0 1200 650" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#729d8620"><path d="M0 445L86 315 175 390 86 315 135 183M825 18L752 134 895 90 825 18M940 560L1030 460 1180 520 940 560 1060 630M40 50L160 94 210 10"/><path stroke-dasharray="7 9" d="M0 235H170V555H680V595H1200"/></g><g fill="#6f9d8530"><circle cx="86" cy="315" r="4"/><circle cx="175" cy="390" r="3"/><circle cx="825" cy="18" r="3"/><circle cx="752" cy="134" r="4"/><circle cx="1030" cy="460" r="3"/><circle cx="940" cy="560" r="4"/></g></svg>
  <div class="hero-copy">
   <h1 class="product-wordmark">RoboBaton <span>Neo</span></h1>
   <p class="product-tagline">单目视觉惯性里程计</p>
   <p class="product-promise">小巧轻量，自在定位</p>
   
-  <div class="product-metrics"><div><strong>8.69<span> g</span><a class="footnote-ref" href="#spec-notes" aria-label="查看规格说明">*</a></strong><small>裸机重量</small></div><div><strong>40 × 20<span> mm</span><a class="footnote-ref" href="#spec-notes" aria-label="查看尺寸说明">*</a></strong><small>裸机板体尺寸</small></div></div>
+  <div class="product-metrics" aria-live="polite" aria-atomic="true">
+   <div><strong><span id="variant-weight">13.86</span> <small>g</small><a class="footnote-ref" href="#spec-notes" aria-label="查看规格说明">*</a></strong><small class="metric-label" id="weight-label">带壳重量</small></div>
+   <div><strong><span id="variant-size">43.8 × 23.8 × 21.6</span> <small>mm</small><a class="footnote-ref" href="#spec-notes" aria-label="查看尺寸说明">*</a></strong><small class="metric-label" id="size-label">带壳尺寸，含镜头</small></div>
+  </div>
   <div class="actions"><a class="button primary" id="explore-motion" href="#experience">体验空间定位 <span>↗</span></a><a class="text-link" href="#capabilities">了解如何接入 <span>→</span></a></div>
  </div>
- <div class="scene-wrap" id="product-view">
-  <div class="product-view-top"><div class="variant-picker" aria-label="设备外观"><button data-variant="bare" aria-pressed="false">裸机</button><button data-variant="case" aria-pressed="true">带壳</button></div></div>
-  <div class="device-stage"><canvas id="product-model" tabindex="0" role="img" aria-label="Neo 设备外观与尺寸，可拖动旋转"></canvas><span class="drag-note">拖动查看设备</span></div>
-  <div class="variant-spec"><span class="model-spec-label">外形与尺寸</span><span id="variant-size">43.8 × 23.8 × 21.6 <small>mm</small><a class="footnote-ref" href="#spec-notes" aria-label="查看尺寸说明">*</a></span><span id="variant-weight">13.86 <small>g · 带壳</small><a class="footnote-ref" href="#spec-notes" aria-label="查看重量说明">*</a></span></div>
+ <div class="scene-wrap" id="product-view" data-board="neo-bare.webp?v=1e1333511c4d">
+  <div class="product-view-top">
+   <div class="variant-picker" aria-label="设备外观">
+    <button data-variant="case" data-description="带壳版，可拖动旋转" aria-pressed="true">带壳</button>
+    <button data-variant="bare" data-description="裸机版，可拖动旋转" aria-pressed="false">裸机</button>
+   </div>
+   <div class="model-tools">
+    <button id="show-dimensions" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16 16 3l5 5L8 21zM7 12l2 2m1-5 3 3m0-6 2 2"/></svg>标注尺寸</button>
+    <button id="home-view" title="恢复视角" aria-label="恢复视角"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2.3 6.6M4 5v6h6"/></svg></button>
+   </div>
+  </div>
+  <div class="device-stage"><canvas id="product-model" tabindex="0" role="img" aria-label="带壳版，可拖动旋转"></canvas></div>
+  <div class="model-controls">
+   <div id="finish-picker" role="group" aria-label="外壳配色">
+    <div class="colors">
+       <button data-finish="ivory" data-poster="neo-ivory.webp?v=aa5ba0808263" data-tint="#f1eae1" style="--tint:#f1eae1" title="象牙白" aria-label="象牙白" aria-pressed="true"></button>
+       <button data-finish="white" data-poster="neo-white.webp?v=eaad0baa59ab" data-tint="#f8fbff" style="--tint:#f8fbff" title="瓷白" aria-label="瓷白" aria-pressed="false"></button>
+       <button data-finish="gray" data-poster="neo-gray.webp?v=5aa967ac4ca2" data-tint="#acbacb" style="--tint:#acbacb" title="雾灰" aria-label="雾灰" aria-pressed="false"></button>
+       <button data-finish="black" data-poster="neo-black.webp?v=a7594e30f67a" data-tint="#23262c" style="--tint:#23262c" title="曜石黑" aria-label="曜石黑" aria-pressed="false"></button>
+       <button data-finish="blue" data-poster="neo-blue.webp?v=0d6280c0a9a8" data-tint="#1686eb" style="--tint:#1686eb" title="电光蓝" aria-label="电光蓝" aria-pressed="false"></button>
+       <button data-finish="green" data-poster="neo-green.webp?v=cc852aa71a87" data-tint="#14c752" style="--tint:#14c752" title="草绿" aria-label="草绿" aria-pressed="false"></button>
+       <button data-finish="yellow" data-poster="neo-yellow.webp?v=4bfa93e76787" data-tint="#ffda00" style="--tint:#ffda00" title="明黄" aria-label="明黄" aria-pressed="false"></button>
+       <button data-finish="orange" data-poster="neo-orange.webp?v=586fc9014d1f" data-tint="#fc6500" style="--tint:#fc6500" title="橙色" aria-label="橙色" aria-pressed="false"></button>
+       <button data-finish="red" data-poster="neo-red.webp?v=7da9fec4845b" data-tint="#eb2330" style="--tint:#eb2330" title="红色" aria-label="红色" aria-pressed="false"></button>
+       <button data-finish="pink" data-poster="neo-pink.webp?v=c8fc458edbc6" data-tint="#f31c88" style="--tint:#f31c88" title="玫粉" aria-label="玫粉" aria-pressed="false"></button>
+    </div>
+    <span id="finish-name" aria-live="polite">象牙白</span>
+   </div>
+   <span class="drag-note"><svg viewBox="0 0 24 20" aria-hidden="true"><path d="M6 15C-1 13-1 6 12 6s13 7 6 9M15 12l3 3 4-1"/></svg>拖动旋转</span>
+  </div>
  </div>
 </section>
 

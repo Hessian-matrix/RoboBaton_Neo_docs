@@ -11,6 +11,9 @@ OUTPUT = ROOT / 'tmp/site'
 # are language independent and resolve their own dependencies relative to the root.
 SHARED = 'neo-lab'
 SHARED_CAD = {
+    'neo-shell.glb', 'neo-glass.webp',
+    'neo-ivory.webp', 'neo-white.webp', 'neo-gray.webp', 'neo-black.webp', 'neo-bare.webp',
+    'neo-blue.webp', 'neo-green.webp', 'neo-yellow.webp', 'neo-orange.webp', 'neo-pink.webp', 'neo-red.webp',
     'product-cad.js', 'product-v2.glb', 'port-scene.js', 'integration-model.js',
     'three.module.js', 'GLTFLoader.js', 'BufferGeometryUtils.js', 'enclosure-model.js',
 }

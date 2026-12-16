@@ -50,3 +50,107 @@
 .sensor-feature{grid-template-rows:44px 98px 195px auto}
 @media(min-width:651px) and (max-width:900px){.sensor-feature{grid-template-rows:38px 91px 163px auto}}
 @media(max-width:650px){.sensor-feature{grid-template-rows:40px 93px 160px auto}}
+
+/* Hero product studio */
+.hero{max-width:1280px;gap:32px;grid-template-columns:minmax(0, .88fr) minmax(0,1.12fr);padding-inline:4%;}
+.hero:before{inset:0 calc((100% - 100vw)/2);background:radial-gradient(ellipse at 77% 43%,#e0efe7 0,transparent 58%),linear-gradient(112deg,#fff 28%,#f6f9f7 80%)}
+.hero .hero-network{display:none}
+.hero-copy h1.product-wordmark{font-size:clamp(40px,4.8vw,67px);letter-spacing:-.051em;white-space:nowrap}
+.hero .product-metrics{display:flex;align-items:flex-start;gap:clamp(14px,2vw,28px);margin-bottom:36px}
+.hero .product-metrics>div{min-width:0;padding:0;border:0;white-space:nowrap}
+.hero .product-metrics>div+div{border-left:1px solid #d1dfd6;padding-left:clamp(14px,2vw,28px)}
+.hero .product-metrics strong{font:600 clamp(21px,2.15vw,32px)/1.24 'Segoe UI',sans-serif;letter-spacing:-.04em;display:block;color:#1c352b}
+.hero .product-metrics strong span{font:inherit;color:inherit;letter-spacing:inherit}
+.hero .product-metrics strong small{font-size:.55em;display:inline;letter-spacing:0;color:#496358}
+.hero .product-metrics .metric-label{font-size:13px;margin-top:8px;color:#597165;display:block}
+.hero .product-metrics .footnote-ref{font-size:12px;vertical-align:super;color:#49755e;margin-left:4px}
+.hero .actions .button,.hero .actions .text-link{font-size:14px;border-radius:9px;gap:18px;padding:15px 20px}
+.hero #product-view{display:flex;flex-direction:column;align-self:center;width:100%;height:auto;min-height:0;padding:0;gap:0;overflow:visible}
+.hero #product-view .product-view-top{display:flex;width:94%;align-self:center;justify-content:space-between;align-items:center;gap:6px;letter-spacing:normal}
+#product-view .variant-picker{margin:0;border:0;background:#233f3210;padding:4px;border-radius:25px;gap:0}
+#product-view .variant-picker button{padding:8px 19px;border-radius:20px;min-width:69px;font-size:13px;line-height:1.25;font-weight:500;color:#53655c;cursor:pointer}
+#product-view .variant-picker button[aria-pressed=true]{color:#1b4d34;background:white;box-shadow:0 1px 5px #1c3e2921}
+#product-view .model-tools{display:flex;align-items:center;gap:9px}
+#product-view .model-tools button{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:#416952;background:none;border:0;cursor:pointer;line-height:1.1;padding:8px;border-radius:18px;height:36px;white-space:nowrap}
+#product-view .model-tools button:hover,#product-view .model-tools button[aria-pressed=true]{background:#d7e8de;color:#174d31}
+#product-view button:focus-visible,#product-view canvas:focus-visible{outline:2px solid #31734e;outline-offset:-3px}
+#product-view .model-tools svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.hero #product-view .device-stage{width:100%;position:relative;height:clamp(338px,34vw,493px);max-height:calc(100svh - 265px);min-height:300px;overflow:visible;isolation:isolate}
+#product-view .device-stage:before{content:'';position:absolute;z-index:-1;left:13%;width:75%;height:10%;bottom:7%;border-radius:50%;background:#23403232;filter:blur(19px);transform:rotate(5deg);pointer-events:none}
+#product-view #product-model{width:100%;height:100%;display:block;touch-action:none;cursor:grab;filter:drop-shadow(0 8px 6px #172a2212)}
+#product-view #product-model.dragging{cursor:grabbing}
+#product-view .drag-note{position:static;display:inline-flex;align-items:center;gap:6px;letter-spacing:normal;font-size:12px;color:#537061;white-space:nowrap;transform:none;margin:0;padding:0;background:none;border:none;line-height:1.4}
+#product-view .drag-note:before{display:none}
+#product-view .drag-note svg{height:18px;width:21px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+#product-view .model-controls{display:flex;align-items:center;justify-content:center;gap:16px;min-height:44px}
+#finish-picker{display:flex;gap:12px;align-items:center}
+#finish-picker[hidden]{display:none}
+#finish-picker .colors{display:flex;align-items:center;justify-content:center}
+#finish-picker button{background:transparent;border:0;padding:0;display:grid;place-items:center;cursor:pointer;width:clamp(28px,2.5vw,36px);height:36px;border-radius:50%}
+#finish-picker button:before{content:'';display:block;box-sizing:border-box;width:21px;height:21px;border-radius:50%;background:var(--tint);box-shadow:0 0 0 1px #142d201c inset,0 2px 3px #1e332509}
+#finish-picker button:hover:before{transform:scale(1.07)}
+#finish-picker button[aria-pressed=true]:before{outline:2px solid #33674d;outline-offset:3px}
+#finish-name{font-size:13px;font-weight:500;color:#214733;width:3.5em;white-space:nowrap}
+:lang(en) #finish-name{width:6.9em}
+@media(min-width:761px) and (max-width:1200px){
+ .hero{grid-template-columns:43% minmax(0,1fr);gap:12px;padding-inline:3%}
+ .hero-copy h1.product-wordmark{font-size:4.4vw}
+ .hero .actions .button,.hero .actions .text-link{font-size:12px;padding:12px;gap:8px}
+ .hero .product-metrics strong{font-size:2.24vw}
+ #product-view .model-controls{flex-direction:column;gap:8px;min-height:64px}
+ #product-view .variant-picker button{min-width:auto;padding-inline:12px}
+}
+@media(min-width:761px) and (max-width:920px){
+ .hero:lang(en) .actions{gap:5px}
+ .hero:lang(en) .actions a{padding:11px 7px;font-size:11px;gap:5px}
+ #finish-picker button{width:26px}
+ #finish-picker button:before{height:17px;width:17px}
+ #finish-picker{gap:6px}
+}
+@media(max-width:760px){
+ .hero{grid-template-columns:1fr;align-content:center;max-width:100%;padding:28px 6% 30px;gap:24px;min-height:calc(100svh - 80px);height:auto;max-height:none}
+ .hero-copy h1.product-wordmark{font-size:clamp(32px,9.5vw,49px);margin:0 0 10px}
+ .hero .hero-copy{padding:0;max-width:530px;width:100%;margin:0 auto}
+ .hero-copy .product-tagline{font-size:clamp(18px,4.7vw,22px);line-height:1.3;margin-bottom:5px}
+ .hero-copy .product-promise{font-size:15px;margin-bottom:18px;line-height:1.4}
+ .hero .product-metrics{margin-bottom:20px;gap:4vw}
+ .hero .product-metrics>div+div{padding-left:4vw}
+ .hero .product-metrics strong{font-size:clamp(17px,5.12vw,26px)}
+ .hero .product-metrics .metric-label{font-size:11px;margin-top:4px}
+ .hero .product-metrics .footnote-ref{font-size:9px;margin-left:2px}
+ .hero .actions .button,.hero .actions .text-link{font-size:clamp(11px,3.1vw,14px);padding:12px 13px;gap:9px}
+ .hero .actions{gap:10px}
+ .hero #product-view{max-width:530px;margin:auto}
+ .hero #product-view .device-stage{height:68vw;min-height:0;max-height:400px}
+ .hero #product-view .product-view-top{width:100%}
+ #product-view .model-controls{flex-direction:column;gap:7px;min-height:63px;justify-content:flex-start}
+ #product-view .variant-picker button{padding:7px 13px;min-width:50px;font-size:12px}
+ #product-view .model-tools{gap:3px}
+ #product-view .model-tools button{padding-inline:6px;font-size:12px}
+ #product-view .device-stage:before{filter:blur(11px)}
+ #finish-picker{width:100%;justify-content:center;gap:5px}
+ #finish-picker button{width:min(7.2vw,34px);height:35px}
+ #finish-picker button:before{height:min(4.45vw,20px);width:min(4.45vw,20px)}
+ #finish-picker button[aria-pressed=true]:before{outline-offset:2px}
+ #finish-name{font-size:12px;width:3em;text-align:right}
+ :lang(en) #finish-name{font-size:11px;width:6.4em}
+ :lang(en) #finish-picker button{width:min(6.25vw,34px)}
+}
+@media(max-width:460px){
+ .hero:lang(en) .product-metrics .metric-label{white-space:normal;max-width:44vw;font-size:10px}
+ .hero:lang(en) .product-metrics{flex-wrap:nowrap}
+ .hero:lang(en) .product-metrics>div:first-child{min-width:22vw}
+ .hero:lang(en) .actions{gap:5px}
+ .hero:lang(en) .actions a{padding:11px 7px;font-size:clamp(10px,2.9vw,12px);gap:4px}
+}
+@media(max-width:370px){
+ .hero .actions .button,.hero .actions .text-link{font-size:11px;padding:10px;gap:5px}
+ #product-view .variant-picker button{padding-inline:9px;font-size:11px}
+ #product-view .model-tools button{font-size:11px;gap:4px}
+ #product-view .model-tools svg{width:16px}
+}
+
+@media(min-width:1101px){
+ html[lang=en] .hero .product-metrics .metric-label{max-width:none}
+ html[lang=en] .hero-copy .product-tagline{font-size:clamp(18px,1.62vw,23px);letter-spacing:0}
+}
