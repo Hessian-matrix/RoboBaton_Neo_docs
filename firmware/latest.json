@@ -1,10 +1,10 @@
 {
-  "version": "2.2.4",
-  "tag": "v2.2.4",
-  "file": "v2.2.4/RoboBaton-Neo.viofw",
-  "notes": "[zh-CN]\n1. 固件更新前，网页会列出阻止更新的任务，如 VIO、录制、数据订阅和文件下载，并提示如何处理。\n2. 修复俯仰角接近 ±90° 时保存安装补偿出现的角度跳变，调整安装位置时保留原有角度。\n3. 优化实时姿态显示和三维安装预览，减少角度跳变。\n4. 优化 VIO 算法，提高急转、冲击及反弹场景下的定位精度和鲁棒性。\n\n[zh-Hant]\n1. 韌體更新前，網頁會列出阻止更新的工作，如 VIO、錄製、資料訂閱和檔案下載，並提示如何處理。\n2. 修正俯仰角接近 ±90° 時儲存安裝補償產生的角度跳變，調整安裝位置時保留原有角度。\n3. 改善即時姿態顯示與三維安裝預覽，減少角度跳變。\n4. 優化 VIO 演算法，提高急轉、衝擊及反彈情境下的定位精度和穩健性。\n\n[en]\n1. Before a firmware update, the web page lists tasks blocking the update, such as VIO, recording, data subscriptions and file downloads, and explains what to do.\n2. Fixed angle jumps when saving mounting settings near ±90° pitch. Changing the mounting position now preserves the original angles.\n3. Reduced angle jumps in the live orientation display and 3D mounting preview.\n4. Improved VIO positioning accuracy and robustness during sharp turns, impacts and rebounds.",
-  "url": "https://hessian-matrix.github.io/RoboBaton_Neo_docs/firmware/v2.2.4/RoboBaton-Neo.viofw",
-  "sha256": "edd125ff9c787f1f0cb385e4ab10227085680be6f4feeb701efc3aed6b19122e",
-  "size": 14710379,
-  "published_at": "2026-12-15T02:42:40Z"
+  "version": "2.2.5",
+  "tag": "v2.2.5",
+  "file": "v2.2.5/RoboBaton-Neo.viofw",
+  "notes": "[zh-CN]\n1. 改善强振动、视觉跟踪短暂中断及长时间低纹理环境下的 VIO 定位与姿态稳定性。\n2. 减少解码繁忙时彩色 MJPEG 实时预览的卡顿。\n3. 修复飞控参数读取和安装参考点显示异常。写入前重新核对配置，避免覆盖其他修改。原始参数备份显示首次读取时间。\n4. 修复累计次数达到上限后无法更新固件或重启的问题。\n\n升级提醒：安装补偿格式从 2.2.4 起变更。若在更早版本设置过，且未在 2.2.4 或更高版本重新设置，请升级后重新配置并保存，下次启动 VIO 时生效。一直使用默认值则无需操作。\n\n[zh-Hant]\n1. 改善強烈振動、視覺追蹤短暫中斷及長時間低紋理環境下的 VIO 定位與姿態穩定性。\n2. 減少解碼繁忙時彩色 MJPEG 即時預覽的卡頓。\n3. 修正飛控參數讀取和安裝參考點顯示異常。寫入前重新核對設定，避免覆蓋其他變更。原始參數備份顯示首次讀取時間。\n4. 修正累計次數達上限後無法更新韌體或重新啟動的問題。\n\n升級提醒：安裝補償格式從 2.2.4 起變更。若在更早版本設定過，且未在 2.2.4 或更新版本重新設定，請升級後重新設定並儲存，下次啟動 VIO 時生效。一直使用預設值則無需操作。\n\n[en]\n1. Improved VIO position and orientation stability under heavy vibration, brief tracking loss and sustained low texture.\n2. Reduced live color MJPEG stutter under decoder load.\n3. Fixed flight controller parameter reads and mounting reference point display. A pre-write check protects other changes. Backups show the first read time.\n4. Fixed a limit that blocked further firmware updates and reboots.\n\nUpgrade note: The mounting compensation format changed in 2.2.4. If last configured before 2.2.4, set it again and save after upgrading. It takes effect on the next VIO start. No action is needed if you always used defaults.",
+  "url": "https://hessian-matrix.github.io/RoboBaton_Neo_docs/firmware/v2.2.5/RoboBaton-Neo.viofw",
+  "sha256": "f3075abfe03fe5bf0d0a411769108d3a70423574421a9722bfa303d05c41a52e",
+  "size": 14718201,
+  "published_at": "2026-12-21T10:08:09Z"
 }
