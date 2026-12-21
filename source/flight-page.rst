@@ -1,6 +1,8 @@
 飞控接入页面
 ========================
 
+写入飞控参数前，请核对安装参考点。网页会在写入前重新检查配置，避免覆盖其他修改。原始参数备份显示的是首次读取时间。
+
 .. figure:: _static/manual/page-flightTab-annotated.png
    :alt: 接入步骤、搜索飞控与连接状态
    :target: _static/manual/page-flightTab-annotated.png

@@ -4,21 +4,27 @@ Firmware updates and restart
 Firmware downloads
 --------------------
 
-The latest version is V2.2.4 (2026-12-15).
+The latest version is V2.2.5 (2026-12-21).
 
 * `Download latest firmware <https://hessian-matrix.github.io/RoboBaton_Neo_docs/firmware/latest/RoboBaton-Neo.viofw>`_
 * `Download the SHA-256 checksum <https://hessian-matrix.github.io/RoboBaton_Neo_docs/firmware/latest/RoboBaton-Neo.viofw.sha256>`_
-* `V2.2.4 release details <https://github.com/Hessian-matrix/RoboBaton_Neo_docs/releases/tag/v2.2.4>`_ · `All releases <https://github.com/Hessian-matrix/RoboBaton_Neo_docs/releases>`_
+* `V2.2.5 release details <https://github.com/Hessian-matrix/RoboBaton_Neo_docs/releases/tag/v2.2.5>`_ · `All releases <https://github.com/Hessian-matrix/RoboBaton_Neo_docs/releases>`_
 
 The firmware and checksum links always point to the latest release. For a specific version, open the release history.
 
-V2.2.4
+V2.2.5
 --------
 
-* Before a firmware update, the web page lists tasks blocking the update, such as VIO, recording, data subscriptions and file downloads, and explains what to do.
-* Fixed angle jumps when saving mounting settings near ±90° pitch. Changing the mounting position now preserves the original angles.
-* Reduced angle jumps in the live orientation display and 3D mounting preview.
-* Improved VIO positioning accuracy and robustness during sharp turns, impacts and rebounds.
+* Improved VIO position and orientation stability under heavy vibration, brief tracking loss and sustained low texture.
+* Reduced live color MJPEG stutter under decoder load.
+* Fixed flight controller parameter reads and mounting reference point display. A pre-write check protects other changes. Backups show the first read time.
+* Fixed a limit that blocked further firmware updates and reboots.
+
+.. important::
+
+   Upgrade note: The mounting compensation format changed in 2.2.4. If last configured before 2.2.4, set it again and save after upgrading. It takes effect on the next VIO start. No action is needed if you always used defaults.
+
+   See :doc:`mount-settings` for the mounting controls.
 
 If an older web interface has no update-check option, download the package and upload it manually. Screenshots and videos below show an earlier version; use the controls shown on your current device.
 

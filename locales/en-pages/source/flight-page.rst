@@ -1,6 +1,8 @@
 Flight-controller connection
 ==============================
 
+Check the mounting reference point before writing parameters. The page rechecks the configuration before writing to avoid overwriting other changes. The original parameter backup shows when the parameters were first read.
+
 .. figure:: _static/manual/page-flightTab-annotated.png
    :alt: Access steps, search for flight control and connectivity
    :target: _static/manual/page-flightTab-annotated.png

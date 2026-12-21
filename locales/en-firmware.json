@@ -37,5 +37,6 @@
   "实体按键彩色录制": "Color recording with the physical button",
   "V2.2.0 功能说明依据本次固件发布说明；下列接口契约与 SDK 快照尚未按新版本重新核验。": "V2.2.0 feature descriptions follow the supplied release notes. The API contract and SDK snapshots below have not yet been revalidated against this release.",
   "提高了 VIO 精度和鲁棒性。": "Improved VIO accuracy and robustness.",
-  "只调整安装位置时，原有安装角度会保留。俯仰角接近 ±90° 时，可在三维预览中核对姿态，再保存安装补偿。": "Changing only the mounting position preserves the existing angles. When the pitch is close to ±90°, check the orientation in the 3D preview before saving the mounting settings."
+  "只调整安装位置时，原有安装角度会保留。俯仰角接近 ±90° 时，可在三维预览中核对姿态，再保存安装补偿。": "Changing only the mounting position preserves the existing angles. When the pitch is close to ±90°, check the orientation in the 3D preview before saving the mounting settings.",
+  "升级提醒：安装补偿格式从 2.2.4 起变更。若在更早版本设置过，且未在 2.2.4 或更高版本重新设置，请升级后重新配置并保存，下次启动 VIO 时生效。一直使用默认值则无需操作。": "Upgrade note: The mounting compensation format changed in 2.2.4. If last configured before 2.2.4, set it again and save after upgrading. It takes effect on the next VIO start. No action is needed if you always used defaults."
 }
