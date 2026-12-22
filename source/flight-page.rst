@@ -3,6 +3,8 @@
 
 写入飞控参数前，请核对安装参考点。网页会在写入前重新检查配置，避免覆盖其他修改。原始参数备份显示的是首次读取时间。
 
+接入 ArduPilot 或 PX4 后，只要连接和定位正常，页面就会保留最近一次确认的外部导航融合结果。若无法确认，页面会提示你到地面站核对。实时融合状态请以地面站为准。
+
 .. figure:: _static/manual/page-flightTab-annotated.png
    :alt: 接入步骤、搜索飞控与连接状态
    :target: _static/manual/page-flightTab-annotated.png

@@ -1,6 +1,8 @@
 数据录制与管理
 ========================
 
+将彩色视频录制到浏览器时，使用 MJPEG、H.264 或 H.265 均可同时查看实时预览。停止录制后，页面会自动恢复独立预览。
+
 .. figure:: _static/manual/page-recordTab-annotated.png
    :alt: 筛选来源、存储状态与录制列表
    :target: _static/manual/page-recordTab-annotated.png

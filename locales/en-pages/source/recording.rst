@@ -1,6 +1,8 @@
 Data recording and management
 ===============================
 
+You can watch the live preview while recording color video in the browser with MJPEG, H.264 or H.265. When you stop recording, the separate preview resumes automatically.
+
 .. figure:: _static/manual/page-recordTab-annotated.png
    :alt: Filter source, storage status and recording list
    :target: _static/manual/page-recordTab-annotated.png

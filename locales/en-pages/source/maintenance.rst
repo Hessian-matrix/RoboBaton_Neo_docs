@@ -4,21 +4,19 @@ Firmware updates and restart
 Firmware downloads
 --------------------
 
-The latest version is V2.2.5 (2026-12-21).
+The latest version is V2.2.6 (2026-12-22).
 
 * `Download latest firmware <https://hessian-matrix.github.io/RoboBaton_Neo_docs/firmware/latest/RoboBaton-Neo.viofw>`_
 * `Download the SHA-256 checksum <https://hessian-matrix.github.io/RoboBaton_Neo_docs/firmware/latest/RoboBaton-Neo.viofw.sha256>`_
-* `V2.2.5 release details <https://github.com/Hessian-matrix/RoboBaton_Neo_docs/releases/tag/v2.2.5>`_ · `All releases <https://github.com/Hessian-matrix/RoboBaton_Neo_docs/releases>`_
+* `V2.2.6 release details <https://github.com/Hessian-matrix/RoboBaton_Neo_docs/releases/tag/v2.2.6>`_ · `All releases <https://github.com/Hessian-matrix/RoboBaton_Neo_docs/releases>`_
 
 The firmware and checksum links always point to the latest release. For a specific version, open the release history.
 
-V2.2.5
+V2.2.6
 --------
 
-* Improved VIO position and orientation stability under heavy vibration, brief tracking loss and sustained low texture.
-* Reduced live color MJPEG stutter under decoder load.
-* Fixed flight controller parameter reads and mounting reference point display. A pre-write check protects other changes. Backups show the first read time.
-* Fixed a limit that blocked further firmware updates and reboots.
+* Added external navigation fusion feedback for ArduPilot and PX4. The latest confirmation is retained while the connection and positioning remain valid. Check your ground station for live fusion status.
+* Fixed a black live preview when recording color video in the browser with MJPEG, H.264 or H.265. The separate preview resumes automatically when recording stops.
 
 .. important::
 

@@ -3,6 +3,8 @@ Flight-controller connection
 
 Check the mounting reference point before writing parameters. The page rechecks the configuration before writing to avoid overwriting other changes. The original parameter backup shows when the parameters were first read.
 
+For ArduPilot and PX4, the page shows the last confirmed external navigation fusion result while the connection and positioning remain valid. If the page cannot confirm fusion, it prompts you to check the ground station. Always use the ground station for live fusion status.
+
 .. figure:: _static/manual/page-flightTab-annotated.png
    :alt: Access steps, search for flight control and connectivity
    :target: _static/manual/page-flightTab-annotated.png

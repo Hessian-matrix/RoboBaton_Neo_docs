@@ -4,21 +4,19 @@
 固件下载
 --------
 
-当前最新版本为 V2.2.5（2026-12-21）。
+当前最新版本为 V2.2.6（2026-12-22）。
 
 * `下载最新固件 <https://hessian-matrix.github.io/RoboBaton_Neo_docs/firmware/latest/RoboBaton-Neo.viofw>`_
 * `下载 SHA256 校验文件 <https://hessian-matrix.github.io/RoboBaton_Neo_docs/firmware/latest/RoboBaton-Neo.viofw.sha256>`_
-* `V2.2.5 版本详情 <https://github.com/Hessian-matrix/RoboBaton_Neo_docs/releases/tag/v2.2.5>`_ · `全部历史版本 <https://github.com/Hessian-matrix/RoboBaton_Neo_docs/releases>`_
+* `V2.2.6 版本详情 <https://github.com/Hessian-matrix/RoboBaton_Neo_docs/releases/tag/v2.2.6>`_ · `全部历史版本 <https://github.com/Hessian-matrix/RoboBaton_Neo_docs/releases>`_
 
 最新固件及校验文件使用固定链接，后续版本发布后无需更换网址。需要指定版本时，从历史版本页面下载。
 
-V2.2.5
+V2.2.6
 --------
 
-* 改善强振动、视觉跟踪短暂中断及长时间低纹理环境下的 VIO 定位与姿态稳定性。
-* 减少解码繁忙时彩色 MJPEG 实时预览的卡顿。
-* 修复飞控参数读取和安装参考点显示异常。写入前重新核对配置，避免覆盖其他修改。原始参数备份显示首次读取时间。
-* 修复累计次数达到上限后无法更新固件或重启的问题。
+* 飞控接入页面新增 ArduPilot 和 PX4 外部导航融合反馈。连接及定位正常时保留最近一次确认结果，无法确认时提示到地面站核对。实时融合状态请以地面站为准。
+* 修复将彩色图像录制到浏览器时实时预览黑屏的问题。支持 MJPEG、H.264 和 H.265，停止录制后自动恢复独立预览。
 
 .. important::
 
