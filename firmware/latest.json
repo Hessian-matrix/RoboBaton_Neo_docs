@@ -1,10 +1,10 @@
 {
-  "version": "2.2.6",
-  "tag": "v2.2.6",
-  "file": "v2.2.6/RoboBaton-Neo.viofw",
-  "notes": "[zh-CN]\n1. 飞控接入页面新增 ArduPilot 和 PX4 外部导航融合反馈。连接及定位正常时保留最近一次确认结果，无法确认时提示到地面站核对。实时融合状态请以地面站为准。\n2. 修复将彩色图像录制到浏览器时实时预览黑屏的问题。支持 MJPEG、H.264 和 H.265，停止录制后自动恢复独立预览。\n\n[zh-Hant]\n1. 飛控接入頁面新增 ArduPilot 和 PX4 外部導航融合回饋。連線及定位正常時保留最近一次確認結果，無法確認時提示至地面站核對。即時融合狀態請以地面站為準。\n2. 修正將彩色影像錄製至瀏覽器時即時預覽黑畫面的問題。支援 MJPEG、H.264 和 H.265，停止錄製後自動恢復獨立預覽。\n\n[en]\n1. Added external navigation fusion feedback for ArduPilot and PX4. The latest confirmation is retained while the connection and positioning remain valid. Check your ground station for live fusion status.\n2. Fixed a black live preview when recording color video in the browser with MJPEG, H.264 or H.265. The separate preview resumes automatically when recording stops.",
-  "url": "https://hessian-matrix.github.io/RoboBaton_Neo_docs/firmware/v2.2.6/RoboBaton-Neo.viofw",
-  "sha256": "15839796121113882618d65ff7f26c58fd1d216fc9ecbc7d214b107303563244",
-  "size": 14980786,
-  "published_at": "2026-12-22T05:49:43Z"
+  "version": "2.3.0",
+  "tag": "v2.3.0",
+  "file": "v2.3.0/RoboBaton-Neo.viofw",
+  "notes": "[zh-CN]\n1. 实时视图新增 1080×1280 全分辨率拍照，支持 JPEG、PNG、YUV（NV21）、8 位灰度图和传感器 RAW10。可打包下载同一帧的 JPEG 和 YUV。\n2. 优化小屏设备上的网页布局，修复顶部信息重叠问题，改善指示灯说明的排版。\n3. 预览受阻时，页面会提示是其他客户端占用，还是高于 5 fps 的彩色推流冲突。冲突解除后自动重连。\n4. 输出 30 fps 原始灰度图时也可拍照。为减少灰度丢帧，照片下载可能稍慢。\n5. 修复单独使用深度流或关闭其他数据流后，深度帧可能缺少时间戳的问题。\n\n[zh-Hant]\n1. 即時檢視新增 1080×1280 全解析度拍照，支援 JPEG、PNG、YUV（NV21）、8 位元灰階影像和感測器 RAW10。可打包下載同一影格的 JPEG 和 YUV。\n2. 改善小螢幕裝置上的網頁版面，修正頂部資訊重疊的問題，讓指示燈說明更易閱讀。\n3. 預覽受阻時，網頁會提示是其他用戶端占用，還是高於 5 fps 的彩色串流衝突。衝突解除後自動重新連線。\n4. 輸出 30 fps 原始灰階影像時也可拍照。為減少掉幀，照片下載可能稍慢。\n5. 修正單獨使用深度串流或關閉其他資料串流後，深度影格可能缺少時間戳記的問題。\n\n[en]\n1. Capture full-resolution photos (1080×1280) in Live View. Save JPEG, PNG, YUV (NV21), 8-bit grayscale or sensor RAW10. Get JPEG and YUV from the same frame in a ZIP file.\n2. Improved the layout on small screens, fixed overlapping header text and made the LED guide easier to read.\n3. Live View shows whether another client or a color stream above 5 fps is blocking preview. Preview reconnects automatically once the conflict clears.\n4. Take photos while streaming uncompressed grayscale at 30 fps. Downloads may be slower to reduce frame drops.\n5. Fixed missing depth timestamps when streaming depth alone or after closing other streams.",
+  "url": "https://hessian-matrix.github.io/RoboBaton_Neo_docs/firmware/v2.3.0/RoboBaton-Neo.viofw",
+  "sha256": "131384a747385fa4512cdd3483d6cb3e15ed6c3c3de1d48238afe9cfcfa182ed",
+  "size": 14985185,
+  "published_at": "2026-12-25T09:21:23Z"
 }
