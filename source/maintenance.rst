@@ -4,19 +4,22 @@
 固件下载
 --------
 
-当前最新版本为 V2.2.6（2026-12-22）。
+当前最新版本为 V2.3.0（2026-12-25）。
 
 * `下载最新固件 <https://hessian-matrix.github.io/RoboBaton_Neo_docs/firmware/latest/RoboBaton-Neo.viofw>`_
 * `下载 SHA256 校验文件 <https://hessian-matrix.github.io/RoboBaton_Neo_docs/firmware/latest/RoboBaton-Neo.viofw.sha256>`_
-* `V2.2.6 版本详情 <https://github.com/Hessian-matrix/RoboBaton_Neo_docs/releases/tag/v2.2.6>`_ · `全部历史版本 <https://github.com/Hessian-matrix/RoboBaton_Neo_docs/releases>`_
+* `V2.3.0 版本详情 <https://github.com/Hessian-matrix/RoboBaton_Neo_docs/releases/tag/v2.3.0>`_ · `全部历史版本 <https://github.com/Hessian-matrix/RoboBaton_Neo_docs/releases>`_
 
 最新固件及校验文件使用固定链接，后续版本发布后无需更换网址。需要指定版本时，从历史版本页面下载。
 
-V2.2.6
+V2.3.0
 --------
 
-* 飞控接入页面新增 ArduPilot 和 PX4 外部导航融合反馈。连接及定位正常时保留最近一次确认结果，无法确认时提示到地面站核对。实时融合状态请以地面站为准。
-* 修复将彩色图像录制到浏览器时实时预览黑屏的问题。支持 MJPEG、H.264 和 H.265，停止录制后自动恢复独立预览。
+* 实时视图新增 1080×1280 全分辨率拍照，支持 JPEG、PNG、YUV（NV21）、8 位灰度图和传感器 RAW10。可打包下载同一帧的 JPEG 和 YUV。
+* 优化小屏设备上的网页布局，修复顶部信息重叠问题，改善指示灯说明的排版。
+* 预览受阻时，页面会提示是其他客户端占用，还是高于 5 fps 的彩色推流冲突。冲突解除后自动重连。
+* 输出 30 fps 原始灰度图时也可拍照。为减少灰度丢帧，照片下载可能稍慢。
+* 修复单独使用深度流或关闭其他数据流后，深度帧可能缺少时间戳的问题。
 
 .. important::
 

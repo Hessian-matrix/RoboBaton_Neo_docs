@@ -4,19 +4,22 @@ Firmware updates and restart
 Firmware downloads
 --------------------
 
-The latest version is V2.2.6 (2026-12-22).
+The latest version is V2.3.0 (2026-12-25).
 
 * `Download latest firmware <https://hessian-matrix.github.io/RoboBaton_Neo_docs/firmware/latest/RoboBaton-Neo.viofw>`_
 * `Download the SHA-256 checksum <https://hessian-matrix.github.io/RoboBaton_Neo_docs/firmware/latest/RoboBaton-Neo.viofw.sha256>`_
-* `V2.2.6 release details <https://github.com/Hessian-matrix/RoboBaton_Neo_docs/releases/tag/v2.2.6>`_ · `All releases <https://github.com/Hessian-matrix/RoboBaton_Neo_docs/releases>`_
+* `V2.3.0 release details <https://github.com/Hessian-matrix/RoboBaton_Neo_docs/releases/tag/v2.3.0>`_ · `All releases <https://github.com/Hessian-matrix/RoboBaton_Neo_docs/releases>`_
 
 The firmware and checksum links always point to the latest release. For a specific version, open the release history.
 
-V2.2.6
+V2.3.0
 --------
 
-* Added external navigation fusion feedback for ArduPilot and PX4. The latest confirmation is retained while the connection and positioning remain valid. Check your ground station for live fusion status.
-* Fixed a black live preview when recording color video in the browser with MJPEG, H.264 or H.265. The separate preview resumes automatically when recording stops.
+* Capture full-resolution photos (1080×1280) in Live View. Save JPEG, PNG, YUV (NV21), 8-bit grayscale or sensor RAW10. Get JPEG and YUV from the same frame in a ZIP file.
+* Improved the layout on small screens, fixed overlapping header text and made the LED guide easier to read.
+* Live View shows whether another client or a color stream above 5 fps is blocking preview. Preview reconnects automatically once the conflict clears.
+* Take photos while streaming uncompressed grayscale at 30 fps. Downloads may be slower to reduce frame drops.
+* Fixed missing depth timestamps when streaming depth alone or after closing other streams.
 
 .. important::
 
